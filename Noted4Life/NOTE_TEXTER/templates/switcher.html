@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Your Option</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #000000, #000000);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+
+        }
+
+        .container {
+        position:relative;
+            display: flex;
+
+            justify-content: flex-start;
+            height: 100vh;
+            background: linear-gradient(to bottom, #1985e6, #1985e6);
+            color: #fff;
+            padding-left: 50px;
+            width:30%;
+            z-index:2;
+
+
+        }
+
+        #boxer {
+
+            }
+
+        .border {
+        background: linear-gradient(to bottom, #1985e6, #1985e6);
+        padding:1px;
+        position:absolute;
+        border: 10px solid #ccc;
+        right:80%;
+        width:200%;
+        height:300vh;
+        border:none;
+        border-right: 10px solid #0e1313;
+            transform: skewX(-30deg);
+
+         z-index:1;
+
+
+
+        }
+
+
+        h1 {
+        z-index:10;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        p {
+        z-index:10;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+        z-index:10;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-right: 50px;
+
+        }
+
+        .btn {
+        z-index:10;
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 15px 0;
+
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #260300;
+            color: #fff;
+            transition: background-color 0.3s;
+            width: 100%;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+         .btn:hover {
+            background-color: #0056b3;
+        }
+
+
+
+        .hidden {
+        z-index:10;
+        display: none;}
+
+        .settings_button:hover {
+        background-color: #0056b3;
+        }
+
+
+        label1 {
+        z-index:10;
+  display: block;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333;
+}
+    .selection {
+    z-index:10;
+    margin-bottom: 10px;
+
+    }
+
+
+
+            input:focus {
+            z-index:10;
+          border-color: #007bff;
+          outline: none;
+        }
+
+
+
+
+        .custom-button {
+        position:relative;
+        z-index:10;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin:10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: #fff;
+    transition: background-color 0.3s;
+    width:600px;
+    align-items: center;
+}
+
+.custom-button:hover {
+z-index:10;
+    background-color: #0056b3;
+}
+
+
+
+
+
+
+#creater {
+z-index:10;
+margin-right: 200px;
+}
+#myList{
+z-index:10;
+overflow: auto;
+      max-height: 400px;
+      position:absolute;
+       right:1%;
+       top:20%;
+
+}
+
+
+
+
+
+        #input1 {
+        z-index:10;
+            margin-left:10px;
+
+          padding: 15px;
+          border: none;
+border-radius: 10px;
+          font-size: 25px;
+
+          flex:1;
+          background-color: #30404d;
+        }
+
+        .form-group {
+        background: linear-gradient(to bottom, #112224, #122b2e 80%, black 80%, black);
+            height:50vh;
+            width:40%;
+
+
+            display: flex;
+
+
+      border-radius:8px;
+
+
+
+        z-index:10;
+         position:absolute;
+       right:3%;
+       top:30%;
+       justify-content: center;
+
+  align-items: center;
+
+
+
+        }
+
+        #input45:hover {
+            background-color: #005da8;
+            transform: scale(1.05);
+        }
+        #input45{
+        z-index:10;
+        margin-bottom:50px;
+        display: inline-block;
+            padding: 15px 30px;
+            font-size: 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #0077cc;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+
+
+        }
+
+
+               #tester {
+               z-index:10;
+        background-color:  #5875a7;
+        height:5%;
+        position: absolute;
+  bottom: 0;
+  width:100%;
+  z-index:100;
+  justify-content: center;
+            align-items: center;
+            border-top:7.5px solid #0e1313;
+
+
+
+
+        }
+          #setting_box {
+
+       justify-content: center;
+            align-items: center;}
+
+
+        a:link, a:visited {
+        z-index:10;
+  background-color: transparent;
+  color: white;
+  padding-top: 5px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+
+#home_button {
+z-index:10;
+margin-left:96%;
+margin-top:.3%;
+
+
+
+
+}
+
+#warning {
+z-index:10;
+margin-left:40%;
+font-size: 20px;
+
+
+}
+.settings_button {
+position: absolute;
+right: 0;
+ z-index:100;
+ background-color: rgba(255, 0, 0, 0);
+ border:none;
+
+        }
+        .settings_button:hover {
+
+}
+
+#make_public {
+width:450px;
+height:200px;
+z-index:1000;
+overflow: auto;
+      max-height: 400px;
+      position:absolute;
+       left:10%;
+       top:20%;
+       background-color:#300f14;
+       border-radius:10px;
+       align-items: center;
+            cursor: pointer;
+               display: flex;
+  align-items: center;
+  position:absolute;
+top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+}
+
+#pick_dis{
+display: inline;
+font-size: 20px;
+color: #24b38a;
+  flex-grow: 1;
+}
+#pick_set {
+width:200px;
+  background-color: #24b38a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  position: absolute;
+
+  left:200px;
+
+}
+.the_list::before {
+  content: "\2022";
+  color: #24b38a;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+button.text-button {
+font-size: 15px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: transparent;
+  border: none;
+  color: red;
+  cursor: pointer;
+}
+
+.text-button2 {
+width:200px;
+  background-color: red;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  position: absolute;
+
+  left:130px;
+  top:150px;
+
+}
+.text-button3 {
+width:200px;
+  background-color: #2c2040;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  position: absolute;
+
+  left:10px;
+  top:150px;
+display: inline-block;
+}
+.text-button4 {
+display: inline-block;
+width:200px;
+  background-color: red;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  position: absolute;
+
+  left:220px;
+  top:150px;
+
+}
+
+
+
+    </style>
+</head>
+<body>
+
+
+<div class = "border">
+
+
+
+</div>
+<div class="container" >
+
+
+
+        <div id ="selection">
+
+        <button class="btn" onclick="stopper()" style = "margin-top:20%">Create a Notebook</button>
+        <button class="btn" onclick="get_tables()" style = "margin-top:60px">Choose a Notebook</button>
+            <button class="btn" onclick="go_to_catalog()" style = "margin-top:60px">Notebook Catalog</button>
+            <button class="btn" onclick="redirectToNotes()" style = "margin-top:60px" >Use the Notepad</button>
+      </div>
+
+
+</div>
+
+<div id = "make_public" style = "display:none;">
+
+
+<ul><li class="the_list">
+<p id = "pick_dis"></p>
+
+    <button id="pick_set"></button>
+</li>
+</ul>
+    <button class = "text-button" onclick ="closer5()" >Close</button>
+
+    <button class = "text-button2" id = "but" onclick ="unhidedelete()">Delete</button>
+     <button class = "text-button3" id = "but1" onclick ="unhidedelete()" style = "display:none;">Cancel</button>
+    <button class = "text-button4" id="but2"  style = "display:none;">Delete</button>
+</div>
+
+
+<div>
+
+
+</div>
+<ul id="myList"></ul>
+
+
+
+    <div class="btn-container" id="creater">
+
+
+        <form  onsubmit="edit_table()" class="note-form">
+      <div id="input-fields" style="display: none;">
+        <div class="form-group">
+
+            <div id="boxer">
+          <input id="input1" class="form-control" type="text" placeholder="" name="table_name" >
+            <input onclick = "stopper()" id="input45" class="btn2" type="submit" value="Create">
+            <p id="warning"></p>
+            </div>
+        </div>
+
+
+
+
+
+
+      </div>
+    </form>
+    </div>
+<div id = "tester">    <a id = "home_button" href="/logout">Logout</a> </div>
+<script>
+
+
+
+function go_to_catalog(){
+
+            window.location.href = "/notebook_catalog";
+
+
+}
+
+
+
+
+function closer5(){
+
+var pub = document.getElementById("make_public");
+       pub.style.display = 'none';
+}
+
+
+
+localStorage.setItem('settings', 'placeholder');
+
+function tab_org() {
+var page = sessionStorage.getItem('page');
+if (page == null)  {
+window.location.href = "/";
+
+
+
+
+
+
+
+}
+
+
+
+
+}
+
+
+
+
+                   tab_org();
+
+
+window.addEventListener("focus", () => {
+access_session();
+
+
+
+
+});
+
+
+
+function access_session() {
+var page = sessionStorage.getItem('page');
+var current = localStorage.getItem('current');
+
+
+
+if (page !== current) {
+    localStorage.setItem('current', page);
+       var form = new FormData();
+
+      form.append('current_session', page);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/change_sessions', true);
+      xhr.send(form);
+
+
+
+}
+
+
+
+
+
+
+
+}
+
+
+
+    function choose_table(buttonI) {
+
+    return function() {
+
+
+        var retrievedValue = localStorage.getItem('settings');
+    if (retrievedValue == "clicked") {
+
+    localStorage.setItem('settings', 'placeholder');
+
+    return;
+
+    }
+
+
+
+
+
+    event.preventDefault();
+      var form = new FormData();
+
+      form.append('chosen_table', buttonI);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+      xhr.open('POST', '/main_page', true);
+      xhr.send(form);
+
+
+setTimeout(function() {
+                   window.location.href = "/table_of_contents";
+                             }, 100);
+
+
+
+
+
+
+
+
+
+
+
+  }  }
+
+    function stopper(xyz="adsfasfsfasd") {
+
+
+                    if (xyz == "no_copy") {
+
+                    }
+                    else{
+                    document.getElementById('warning').innerHTML = "";
+                    }
+
+
+                    var element = document.getElementById("myList");
+                    element.innerHTML = "";
+                    var inputFields = document.getElementById('input-fields');
+
+                    if (inputFields.style.display === 'none') {
+                      inputFields.style.display = 'block';
+
+                    }
+                    else {
+                    inputFields.style.display = 'none';
+
+                    var element = document.getElementById("input1");
+                    setTimeout(function() {
+                   element.value = "";
+                             }, 100);
+
+            }}
+
+
+           function unhidedelete() {
+           var inputFields = document.getElementById('but');
+           var inputFields1 = document.getElementById('but1');
+           var inputFields2 = document.getElementById('but2');
+
+                    if (inputFields.style.display === 'none') {
+                      inputFields.style.display = 'block';
+                      inputFields1.style.display = 'none';
+                      inputFields2.style.display = 'none';
+
+                    }
+                    else {
+                    inputFields.style.display = 'none';
+                    inputFields1.style.display = 'block';
+                    inputFields2.style.display = 'block';
+
+
+
+
+           }}
+
+
+        function change_access(holder,cond) {
+        return function() {
+
+        var pick = document.getElementById("pick_set");
+        var info = document.getElementById("pick_dis");
+        if (cond == "private"){
+        info.textContent = "Currently Private";
+        pick.textContent = "Make Public";
+
+
+        var pick = document.getElementById("pick_set");
+
+                      const eventFunction =change_access(holder,"public");
+                      pick.onclick = function() {
+                eventFunction();
+
+            };
+
+        }
+        else {
+
+        info.textContent = "Currently Public";
+        pick.textContent = "Make Private";
+
+        var pick = document.getElementById("pick_set");
+
+                      const eventFunction =change_access(holder,"private");
+                      pick.onclick = function() {
+                eventFunction();
+
+            };
+        }
+
+        var form = new FormData();
+
+        form.append('access', holder);
+
+        var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+      xhr.open('POST', '/publicOrPrivate', true);
+      xhr.send(form);
+
+
+
+
+        };
+        }
+
+
+        function get_tables() {
+        var inputFields = document.getElementById('input-fields');
+
+
+        inputFields.style.display = 'none';
+        var list = document.getElementById("myList");
+
+       if (list.innerHTML === ""){
+
+
+
+    event.preventDefault();
+      var form = new FormData();
+
+      form.append('place_holder_for_nothing', "place_holder_for_nothing");
+
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+            var response12 = JSON.parse(xhr.responseText);
+            var response = response12.updated_content;
+
+
+
+
+          var response2 = response.slice(2,-1);
+
+
+
+             var elements = response2.split(',');
+
+
+
+            list.innerHTML = "";
+
+
+            for (var i = 0; i < (elements.length ); i++) {
+                element = (elements[i].slice(0, -1));
+                if (element.trim() === "") {
+                break;
+                }
+                var listItem = document.createElement("button");
+                var settings_button = document.createElement("button");
+                var settings = document.createElement("i");
+                settings.classList.add('fas', 'fa-cog');
+                settings_button.classList.add('settings_button');
+
+
+                listItem.classList.add("custom-button");
+                var lineBreak = document.createElement("br");
+                listItem.id = element.trim();
+                let place = element.trim();
+                listItem.innerHTML = element.trim();
+                const eventFunction = choose_table(place);
+                const eventFunction2 = settingsButtonClick(elements[i],place);
+
+                    var delete_b = document.getElementById("but2");
+                settings_button.appendChild(settings);
+                listItem.appendChild(settings_button);
+
+
+
+
+
+
+
+                settings_button.onclick = function() {
+                eventFunction2();
+
+            };
+
+                listItem.onclick = function() {
+                eventFunction();
+
+            };
+
+
+                list.appendChild(listItem);
+                list.appendChild(lineBreak);
+
+          }
+
+
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/main_page', true);
+      xhr.send(form);
+
+    }
+    else{
+    list.innerHTML = "";
+
+
+    }}
+
+
+function settingsButtonClick(id,place) {
+return function() {
+
+
+
+
+localStorage.setItem('settings', 'clicked');
+
+
+
+
+var delete_b = document.getElementById("but2");
+                                      var eventFunction3 = delete_it(place);
+                                              delete_b.onclick = function() {
+                        eventFunction3();
+
+                    };
+
+    var pub = document.getElementById("make_public");
+
+    if (pub.style.display === 'none') {
+                      pub.style.display = 'block';
+                      var booler = id[id.length-1];
+                      var holder = id.slice(0, -1);
+
+
+                      var pick = document.getElementById("pick_set");
+                      var info = document.getElementById("pick_dis");
+                      if (booler == "1"){
+                      info.textContent = "Currently Public";
+                      pick.textContent = "Make Private";
+                      const eventFunction =change_access(holder,"private");
+
+
+
+
+
+                      pick.onclick = function() {
+                eventFunction();
+
+            };
+
+                      }
+                      else {
+                      info.textContent = "Currently Private";
+                      pick.textContent = "Make Public";
+                      const eventFunction =change_access(holder,"public");
+                      pick.onclick = function() {
+                eventFunction();
+
+            };
+
+
+
+                      }
+
+
+
+
+
+
+
+
+                    }
+                    else {
+                    pub.style.display = 'none';
+                    }
+
+
+
+
+
+};
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function edit_table() {
+    var list = document.getElementById("myList");
+        list.innerHTML = "";
+    event.preventDefault();
+      var form = new FormData();
+      var element = document.getElementById("input1");
+      form.append('table_name', element.value);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response2 = JSON.parse(xhr.responseText);
+            var response = response2.updated_content.slice(1,-1);
+
+
+            if (response === "no_copy"){
+            document.getElementById('warning').innerHTML = "Invalid Name";
+            stopper(response);
+
+            }
+            else{
+            document.getElementById('warning').innerHTML = "";
+
+
+            }
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/main_page', true);
+      xhr.send(form);
+
+
+
+
+
+
+
+ }
+
+
+
+
+
+
+
+
+
+
+    function redirectToSelectNotebook() {
+
+    }
+
+    function redirectToNotes() {
+        window.location.href = "/notes";
+    }
+
+
+
+
+function delete_it(place) {
+return function() {
+var tester = document.getElementById("tester");
+    tester.textContent = "now is starting21:"+place;
+var pub = document.getElementById("make_public");
+       pub.style.display = 'none';
+var inputFields1 = document.getElementById('but1');
+           var inputFields2 = document.getElementById('but2');
+           var inputFields = document.getElementById('but');
+
+
+
+                      inputFields.style.display = 'block';
+
+
+                   inputFields1.style.display = 'none';
+                  inputFields2.style.display = 'none';
+
+         var form = new FormData();
+
+      form.append('name', place);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+          get_tables();
+          get_tables();
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/delete_notebook', true);
+      xhr.send(form);
+
+
+
+
+
+
+}
+};
+</script>
+</body>
+</html>

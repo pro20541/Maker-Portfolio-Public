@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+    <title>Table of Contents</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 2.3;
+
+
+
+            overflow-x: hidden;
+            overflow-y: hidden;
+            height:100vh;
+            margin:0;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: #333;
+        }
+
+
+
+
+
+
+        table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+      margin-bottom: 4%;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      border: 1px solid #dddddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007bff;
+      color: #ffffff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:hover {
+      background-color: #e0e0e0;
+    }
+
+
+    th:first-child, td:first-child {
+      padding-left: 20px;
+    }
+
+    th:last-child, td:last-child {
+      padding-right: 20px;
+    }
+
+
+
+
+
+      th, td {
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+
+        height:5%;
+      }
+
+      td:nth-child(1) {
+      width: .1%;
+      text-indent: -9px;
+    }
+
+
+
+    .side {
+            padding: 20px;
+
+            width: 20%;
+            font-size: 56px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+
+
+        }
+
+
+
+        .notebook-container {
+            width: 100%;
+            height: 84.5vh;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .notebook {
+            display: flex;
+            background-color: #fff;
+            border-radius: 5px;
+            border-bottom:none;
+
+            flex: 1;
+            overflow: hidden;
+        }
+        .page {
+            flex: 1;
+            padding: 20px;
+
+            border-style: groove;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            border: 5px solid #ccc;
+
+            overflow: auto;
+            margin-bottom:2%;
+        }
+        .side {
+            padding: 20px;
+
+            width: 8%;
+            font-size: 56px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+
+        }
+
+
+
+
+        #tester {
+        background-color:  #f44336;
+        height:6%;
+        position: absolute;
+
+  bottom: 0;
+
+
+  width:100%;
+  z-index:100;
+
+
+
+
+
+
+
+        }
+
+        a:link, a:visited {
+   background-color: #f44336;
+  color: white;
+  padding: 3px;
+
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size:18px;
+}
+
+#space {
+height:1%;
+background-color: #fff;
+border-radius: 5px;
+       border-bottom:none;
+       border-top:none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+}
+
+
+.centered-text {
+  line-height: 700%;
+}
+
+#home_button {
+margin-left:1%;
+padding-right:1%;
+
+
+
+}
+
+.head1{
+            background-color: #333;
+            color: #fff;
+           padding: 10px;
+
+
+        text-indent: 25%;
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="head1">
+        <h1>Table of Contents</h1>
+    </div>
+
+
+
+
+
+
+     <div class="notebook-container">
+
+          <div class="notebook">
+
+
+            <div class="page">
+                <table>
+    <thead>
+      <tr>
+        <th>Page</th>
+        <th>Topic</th>
+      </tr>
+    </thead>
+    <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+            </div>
+
+
+
+
+            <div id = "right" class = "side" style =""><p class = "centered-text">></p></div>
+        </div>
+
+
+        <div id = "space"></div>
+
+
+
+    </div>
+    <div id = "tester">   <a id = "home_button" href="/main_page">home</a>   <a href="/logout">logout</a> </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+<script>
+
+function tab_org() {
+var page = sessionStorage.getItem('page');
+if (page == null)  {
+window.location.href = "/";
+
+
+
+
+
+
+
+}
+
+
+
+
+}
+
+tab_org();
+
+
+window.addEventListener("focus", () => {
+access_session();
+
+});
+
+
+
+function access_session() {
+var page = sessionStorage.getItem('page');
+var current = localStorage.getItem('current');
+
+
+
+if (page !== current) {
+    localStorage.setItem('current', page);
+       var form = new FormData();
+
+      form.append('current_session', page);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/change_sessions', true);
+      xhr.send(form);
+
+
+
+}
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+setTimeout(function() {
+
+
+var form = new FormData();
+
+
+
+
+
+  form.append('placeholder',"placeholder" );
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+            var response = JSON.parse(xhr.responseText);
+            var content = response.updated_content;
+            var sentences = content.split("------------------------------------------------------------------------------------------------------------------------");
+
+
+
+        sentences = sentences.slice(1,-1);
+
+
+        for (var i = 0; i < sentences.length; i++) {
+        var sentence = sentences[i].trim();
+
+
+
+            var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            page2 = sentence.slice(startIndex+ 7, endIndex);
+            var page = page2.replace("-","");
+
+
+
+
+          }
+
+
+
+
+          var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("1243ID:");
+
+
+
+
+
+         topic = sentence.slice(startIndex1+11, endIndex1);
+            if (topic.replace(" ","") == ''){
+                topic = topic.replace(" ","");
+                 }
+
+
+
+            addTableRow(page, topic);
+
+
+            }
+          }
+        }
+      };
+      xhr.open('POST', '/get_info', true);
+      xhr.send(form);
+
+
+
+
+
+
+
+}, 100);
+
+});
+
+
+function handleRowClick(page) {
+
+event.preventDefault();
+
+
+
+
+
+
+
+
+
+
+
+  var form = new FormData();
+
+
+
+  form.append('page_go', page);
+
+      var xhr = new XMLHttpRequest();
+
+
+      xhr.open('POST', '/table_of_contents', true);
+      xhr.send(form);
+                    setTimeout(function() {
+window.location.href = "/notebook";
+}, 100);
+
+
+
+
+}
+
+
+function addTableRow(page, topic) {
+var tbody = document.querySelector('tbody');
+  var newRow = document.createElement('tr');
+  var pageCell = document.createElement('td');
+  var topicCell = document.createElement('td');
+
+  pageCell.textContent = page;
+  topicCell.textContent = topic;
+
+
+  newRow.appendChild(pageCell);
+  newRow.appendChild(topicCell);
+  newRow.id = page;
+
+
+  newRow.addEventListener('click', function() {
+    sessionStorage.removeItem('location');
+    handleRowClick(this.id);
+  });
+
+
+  tbody.appendChild(newRow);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var myElement2 = document.getElementById('right');
+myElement2.addEventListener('click', handler);
+
+function handler() {
+sessionStorage.removeItem('location');
+
+
+var form = new FormData();
+
+      form.append('button_sub', "12345678987654321");
+      var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+                              xhr.open('POST', '/table_of_contents', true);
+                              xhr.send(form);
+
+
+
+
+                setTimeout(function() {
+window.location.href = "/notebook";
+}, 100);
+
+
+}
+
+
+
+
+
+    function go_note(buttonId) {
+
+
+            if ("new" == buttonId) {
+
+
+
+                      var form = new FormData();
+
+      form.append('button_sub', "12345678987654321");
+      var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+                              xhr.open('POST', '/table_of_contents', true);
+                              xhr.send(form);
+
+
+
+
+                window.location.href = "/notebook";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            }
+
+
+
+
+
+            else {
+
+
+
+
+
+
+
+
+            }
+        }
+
+
+</script>
+</html>

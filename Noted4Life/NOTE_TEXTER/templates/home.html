@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+  <style>
+.text_note {
+width: 100%;
+  height: 240px;
+
+
+ padding: 0;
+
+}
+.cool-input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 12px;
+    color: #333;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.3s ease;
+    margin-bottom: 10px;
+  }
+
+ .main_form {
+position:relative;
+display: inline-block;
+max-height:300px
+ }
+
+
+  .cool-input:focus {
+    border-color: #007bff;
+  }
+
+
+
+.button-cool {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+
+  cursor: pointer;
+width: 80px;
+  text-transform: uppercase;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+   position: absolute;
+   left:0;
+  bottom: 0;
+}
+
+.cancel {
+  position: absolute;
+  bottom: 0;
+  left: 100px;
+
+}
+
+.save {
+  position: absolute;
+  bottom: 0;
+  left: 200px;
+
+}
+
+.button-cool:hover {
+  background-color: #0056b3;
+}
+
+.every{
+
+  position:absolute;
+top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+
+      overflow: auto;
+      height: 75%;
+      margin-bottom: 10px;
+}
+
+
+#content-placeholder321 {
+
+
+
+  position:absolute;
+top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+
+      overflow: auto;
+      height: 75%;
+      margin-bottom: 10px;}
+ #content-placeholder {
+
+
+  position:absolute;
+top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+
+      overflow: auto;
+      height: 75%;
+      margin-bottom: 10px;
+    }
+
+    body {
+          font-family: "Lucida Console", "Courier New", monospace;
+      background-color: #f2f2f2;
+       margin:0px;
+     height:100vh;
+    }
+
+    .custom-input {
+      background-color: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .button-like {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 10px;
+      white-space: normal;
+      word-wrap: break-word;
+
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .container {
+    height:80%;
+      width: 90%;
+      position:relative;
+
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color:blue;
+      font-family:Courier New, monospace;
+    }
+
+    .btn {
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .note-form label {
+      font-weight: bold;
+    }
+
+    .input-container {
+      display: flex;
+      flex-wrap: wrap;
+      width: 510px;
+    }
+
+    .custom-input {
+      flex-grow: 1;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      max-width: 510px;
+      resize: none;
+    }
+    .btn.btn-primary {
+  background-color: #9704fb;
+
+  width:80px;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.btn.btn-primary:hover {
+  background-color: #0056b3;
+
+}
+
+   #tester {
+               z-index:10;
+        background-color:  #5875a7;
+        height:5%;
+        position: absolute;
+        left:0;
+  bottom: 0;
+  width:100%;
+  z-index:100;
+  justify-content: center;
+            align-items: center;
+
+
+
+
+        }
+        #home_button {
+z-index:10;
+margin-left:96%;
+margin-top:.3%;
+
+
+
+
+
+}
+  a:link, a:visited {
+  background-color: #5875a7;
+  color: white;
+  padding-top: 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size:18px;
+}
+
+.happy {
+
+
+margin-top: 50px;
+
+}
+
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Noted4Life</h1>
+
+
+
+    <button class="btn btn-primary happy"  style = "margin-top:-1px;" onclick="view_table();zoom();hideButton1();hider_view2()">View</button><br>
+
+
+<form action="/submit_form" method="post" onsubmit="edit_table(); return false;" class="note-form">
+    <button class="btn btn-primary happy" onclick="crazy();">Add</button><br>
+  </form>
+      <button class="btn btn-primary happy" onclick="showSearch();">Search</button>
+
+
+
+      <form>
+
+          <input  id="search" class="cool-input" style= "display: none;" type="text" placeholder="search" name="search" >
+
+
+
+      </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class= "hiddenButton" id="content-placeholder" style="display: none;"></div>
+      <p id="big_test" style="display: none;"></p>
+      <div  id="content-placeholder321" >
+
+      </div>
+    <button id = "hiddenButton__" class="hiddenButton" style="display: none;" onclick="hideButton1()">Hide</button>
+
+
+
+
+
+
+
+  </div>
+    <div id = "tester"><a style="  margin-left:85%;font-size:19px;" href="/main_page">Home</a>  <a style="  margin-left:2%;" href="/logout">Logout</a> </div>
+    <script>
+function crazy(){
+
+        myDiv = document.getElementById("content-placeholder321");
+
+         myDiv.innerHTML = "";
+}
+
+function tab_org() {
+var page = sessionStorage.getItem('page');
+if (page == null)  {
+window.location.href = "/";
+
+
+
+
+
+
+
+}
+
+
+
+
+}
+
+tab_org();
+
+
+window.addEventListener("focus", () => {
+access_session();
+
+});
+
+
+
+function access_session() {
+var page = sessionStorage.getItem('page');
+var current = localStorage.getItem('current');
+
+
+
+if (page !== current) {
+    localStorage.setItem('current', page);
+       var form = new FormData();
+
+      form.append('current_session', page);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/change_sessions', true);
+      xhr.send(form);
+
+
+
+}
+
+
+
+
+
+
+
+}
+
+
+
+function showSearch() {
+
+           myDiv = document.getElementById("content-placeholder321");
+            if (myDiv.innerHTML.trim() !== "") {
+  myDiv.innerHTML = "";
+}
+        var input = document.getElementById('search');
+
+    if (input.style.display === 'none') {
+      input.style.display = 'block';
+
+    } else {
+    input.style.display = 'none';
+
+    input.value = "";
+
+
+
+
+    }
+
+}
+function zoom(){
+        myDiv = document.getElementById("content-placeholder321");
+
+         myDiv.innerHTML = "";
+         var input = document.getElementById('search');
+
+
+      input.style.display = 'none';
+
+
+
+
+
+}
+
+
+
+
+function view_table(checker="him") {
+
+
+
+  var xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === XMLHttpRequest.DONE) {
+      if (xhr.status === 200) {
+        var response = JSON.parse(xhr.responseText);
+        var content = response.updated_content;
+
+
+
+
+
+
+
+
+        var sentences = content.split("------------------------------------------------------------------------------------------------------------------------");
+
+
+        var placeholder = document.getElementById('content-placeholder');
+        placeholder.innerHTML = '';
+
+        sentences = sentences.slice(1,-1);
+
+        for (var i = (sentences.length-1); i >= 0; i--) {
+
+          var sentence = sentences[i].trim();
+
+          var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            extractedPart = sentence.slice(startIndex, endIndex + 13);
+
+            sentence = sentence.replace(extractedPart, "");
+          }
+          extractedPart = extractedPart.slice(7, 13);
+
+
+
+          if (sentence.length === 0) {
+            continue;
+          }
+
+
+          var form = document.createElement("form");
+
+
+          var paragraph = document.createElement("p");
+          paragraph.classList.add("paragraph11");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex1 = sentence.indexOf("Date:");
+          var endIndex1 = sentence.indexOf("Subject(s):");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+11);
+            date = sentence.slice(startIndex1+5, endIndex1);
+
+            sentence = sentence.replace(date, "");
+          }
+
+
+            var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("Note:");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+5);
+            subject = sentence.slice(startIndex1+11, endIndex1);
+
+            sentence = sentence.replace(subject, "");
+          }
+          var startIndex1 = sentence.indexOf("Note:");
+
+          var extractedPart2 = "";
+
+
+            extractedPart2 = sentence.slice(startIndex1, -1);
+            note = sentence.slice(startIndex1+5, );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          Date_text=document.createTextNode("Date:");
+
+
+
+
+          var inputField3 = document.createElement("textarea");
+          var cont = document.createElement("div");
+          inputField3.type = "text";
+
+          cont.classList.add('input-container');
+          inputField3.classList.add('custom-input','flex-input');
+          var stuff = (date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").slice(1,(date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").length);
+          inputField3.value = stuff;
+          inputField3.style.width = "100px"
+          inputField3.id = "input3"+extractedPart;
+          inputField3.addEventListener("input", toggleButtonVisibility);
+          inputField3.style.whiteSpace = 'normal';
+
+
+          cont.appendChild(Date_text);
+          cont.appendChild(inputField3);
+
+
+
+
+
+
+          Subject_text = document.createTextNode(" Subject(s): ");
+          form.classList.add('main_form');
+
+
+
+
+          var inputField4 = document.createElement("textarea");
+
+          inputField4.type = "text";
+          cont.classList.add('input-container');
+          inputField4.classList.add('custom-input','flex-input');
+          inputField4.value = (subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").slice(1,(subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").length);
+          inputField4.id = "input4"+extractedPart;
+          inputField4.addEventListener("input", toggleButtonVisibility);
+          inputField4.style.whiteSpace = 'normal';
+
+
+
+          cont.appendChild(Subject_text);
+          cont.appendChild(inputField4);
+          form.appendChild(cont);
+
+
+
+
+
+
+
+          var inputField5 = document.createElement("textarea");
+          var cont = document.createElement("div");
+          inputField5.type = "text";
+          inputField5.oninput = "autoExpand(this)";
+          cont.classList.add('input-container');
+          inputField5.classList.add('custom-input','flex-input',"text_note");
+          inputField5.value = (note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").slice(1,(note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n").length);
+          inputField5.id = "input5"+extractedPart;
+          inputField5.addEventListener("input", toggleButtonVisibility);
+          inputField5.style.whiteSpace = 'normal';
+
+
+          cont.appendChild(inputField5);
+          form.appendChild(cont);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          paragraph.id = extractedPart;
+          paragraph.classList.add("button-like");
+          paragraph.style.width = '520px';
+           paragraph.style.whiteSpace = 'normal';
+
+
+
+
+
+
+
+          var submitButton = document.createElement("button");
+          submitButton.textContent = "Save";
+          submitButton.id = "submit-" + extractedPart;
+          submitButton.classList.add("submitButton","hidden","button-cool","save");
+          submitButton.addEventListener("click", submitForm);
+
+
+
+        var deleteButton = document.createElement("button");
+          deleteButton.textContent = "Delete";
+
+          deleteButton.id = extractedPart+"delete";
+          deleteButton.value = extractedPart;
+          deleteButton.classList.add("delete-button","button-cool");
+          deleteButton.addEventListener("click", deleteForm);
+
+
+
+        var cancelButton = document.createElement("button");
+
+
+          cancelButton.textContent = "Cancel";
+          cancelButton.type = "button";
+
+          cancelButton.classList.add("cancel-button", "hidden","button-cool","cancel");
+          cancelButton.addEventListener("click", view_table);
+          cancelButton.addEventListener("click", redirect);
+
+          form.appendChild(cancelButton);
+          form.appendChild(deleteButton);
+
+
+
+        paragraph.setAttribute("data-note", inputField5.value);
+          paragraph.setAttribute("data-date", inputField3.value);
+          paragraph.setAttribute("data-subject", inputField4.value);
+
+
+
+
+
+          form.appendChild(submitButton);
+
+
+          paragraph.appendChild(form);
+
+
+          placeholder.appendChild(paragraph);
+        }
+      }
+    }
+  };
+  xhr.open('GET', '/view_table', true);
+  xhr.send();
+}
+
+function redirect(event){
+if (id_C === "content-placeholder321") {
+      var array = document.getElementById("big_test");
+      response=array.textContent;
+
+      search_tool(response);
+
+
+      }
+      }
+
+function deleteForm(event) {
+
+
+
+
+
+
+  event.preventDefault();
+
+
+  var deleteButton = event.target;
+
+
+
+
+
+
+
+
+
+
+
+  var form = document.createElement("form");
+  var inputField = document.createElement("input");
+
+
+  inputField.value = deleteButton.value;
+  inputField.name = "deletebutton"
+  form.appendChild(inputField);
+
+
+
+
+
+
+
+  var form = new FormData();
+
+  form.append('deletebutton', deleteButton.value);
+
+      var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+      xhr.open('POST', '/view_table', true);
+      xhr.send(form);
+
+
+
+
+
+
+
+
+
+
+ setTimeout(function() {
+
+
+  view_table();
+  view_table();
+  var content = deleteButton.parentNode.parentNode.parentNode;
+      var id_C = content.id;
+  if (id_C === "content-placeholder321") {
+      var array = document.getElementById("big_test");
+      response=array.textContent;
+
+      search_tool(response);
+
+
+      }
+   }, 100);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function search_tool(response) {
+            var tester = document.getElementById("tester");
+            var currentTime = new Date();
+            var hiddenButton = document.getElementById("content-placeholder");
+
+
+
+
+            var stuff =response;
+                         var stuffed = stuff.slice(1,-1);
+                        var all_stuff = stuffed.split(",");
+
+
+
+
+                        var array_ = document.getElementById("big_test");
+                        array_.textContent = stuff;
+
+
+                        var new_box = document.getElementById("content-placeholder321");
+                        new_box.innerHTML="";
+
+
+
+
+
+
+
+
+
+
+
+                                                        var targetArray = all_stuff;
+
+
+
+
+
+
+
+
+
+
+
+                                                             for (var i = 0; i < (targetArray.length -1); i++) {
+                                                               var target=targetArray[i+1];
+
+
+                                                               var paragraph = document.getElementById(target);
+
+
+
+
+
+
+                                                               var parent = paragraph.parentNode;
+
+
+                                                                   parent.removeChild(paragraph);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                               new_box.appendChild(paragraph);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                             }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    }
+
+
+
+
+
+
+  var input = document.getElementById('search');
+
+
+  input.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        hider_view();
+
+
+
+
+
+    view_table()
+
+
+
+
+
+
+
+
+
+
+
+
+
+     event.preventDefault();
+var search = input;
+
+  var form = new FormData();
+form.append('search', search.value);
+var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+
+
+
+
+
+
+
+
+
+
+
+
+                    setTimeout(function() {
+                    search_tool(response.updated_content);
+                             }, 10);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/search_table', true);
+      xhr.send(form);
+
+    }
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function submitForm(event) {
+
+
+
+
+event.preventDefault();
+
+  var submitButton = event.target;
+  var paragraph = submitButton.parentNode.parentNode;
+  var id = paragraph.id;
+
+
+  var content = submitButton.parentNode.parentNode.parentNode;
+   var content2 = document.getElementById("content-placeholder");
+  var id_C = content.id;
+
+  if (id_C === "content-placeholder321") {
+  content2.innerHTML = "";
+  }
+
+
+
+
+
+
+  var date = document.getElementById("input3"+id).value;
+  var subject = document.getElementById("input4"+id).value;
+  var note = document.getElementById("input5"+id).value;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  var form = new FormData();
+form.append('subject', subject);
+  form.append('note', note);
+
+  form.append('date', date);
+
+  form.append('id', id);
+
+      var xhr = new XMLHttpRequest();
+
+      xhr.open('POST', '/view_table', true);
+      xhr.send(form);
+
+
+
+      view_table();
+
+      view_table();
+      view_table();
+      view_table();
+
+      if (id_C === "content-placeholder321") {
+      var array = document.getElementById("big_test");
+      response=array.textContent;
+
+
+
+
+
+
+       setTimeout(function() {
+      search_tool(response);
+    }, 100);
+
+
+
+
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+function toggleButtonVisibility(event) {
+
+
+  var inputField = event.target;
+  var submitButton = inputField.parentNode.parentNode.querySelector(".submitButton");
+  var cancelButton = inputField.parentNode.parentNode.querySelector(".cancel-button");
+
+
+  if (inputField.value.trim() !== '') {
+    submitButton.classList.remove('hidden');
+    cancelButton.classList.remove('hidden');}
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function edit_table() {
+      var form = new FormData();
+      form.append('note', "");
+      form.append('subject', "");
+      form.append('date', "");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/add_note_online', true);
+      xhr.send(form);
+
+
+            var myDiv = document.getElementById('content-placeholder');
+
+
+
+
+                       setTimeout(function() {
+
+
+                      view_table();
+                      view_table();
+                      view_table();
+                       }, 10);
+
+
+
+
+
+
+
+
+
+                                  myDiv.style.display = 'block';
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        function hideButton1() {
+
+                var input = document.getElementById('content-placeholder');
+
+                                if (input.style.display === 'none') {
+                                  input.style.display = 'block';
+
+                                } else {
+                                input.style.display = 'none';
+
+
+
+
+
+
+                                }
+
+                                }
+
+        function hider_view() {
+
+        var input = document.getElementById('content-placeholder');
+
+
+                                input.style.display = 'none';
+
+          var input = document.getElementById('content-placeholder321');
+
+
+                                input.style.display = 'block';
+
+
+
+
+        }
+          function hider_view2() {
+
+        var input = document.getElementById('content-placeholder321');
+
+
+                                input.style.display = 'none';
+
+
+
+        }
+        function hideButton2() {
+            var inputFields = document.getElementById('input-fields');
+            inputFields.classList.add('hidden');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+
+        function stopper() {
+            var inputFields = document.getElementById('input-fields');
+            inputFields.classList.add('hidden');
+            var element = document.getElementById("input2");
+
+
+      element.value = "";
+      var element = document.getElementById("input35");
+
+
+      element.value = "";
+      var element = document.getElementById("input1");
+
+
+      element.value = "";
+
+        }
+  </script>
+</body>
+</html>

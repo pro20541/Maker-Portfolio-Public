@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+  <style>
+    body {
+      background: #fff;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+    }
+    .container {
+      margin-bottom:15%;
+      width: 425px;
+
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      height:600px;
+
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-family:  monospace ;
+      font-size: 25px;
+
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      margin-top:13%;
+      color:blue;
+      font-family:Courier New, monospace;
+    }
+
+    input[type="text"] {
+
+    margin-bottom:20px;
+    }
+    input[type="text"],
+    input[type="password"] {
+
+      width: 95%;
+      padding: 8px;
+      height:40px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #a11828;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      height:60px;
+      font-size: 20px;
+    }
+    .btn:hover {
+      background-color: #b31d2e;
+    }
+    .error {
+      color: #ff0000;
+      margin-top: 10px;
+    }
+    .welcome-link {
+      text-align: left;
+      margin-top: 10px;
+
+    }
+    .forget {
+    margin-top:20px;
+    margin-bottom:20px;
+    }
+
+    .pencil {
+        z-index:5;
+            width: 14px;
+            height: 200px;
+            background: linear-gradient(to bottom, #f4c542, #f4c542 95%, #f067d6 95%, #f067d6);
+            position: relative;
+            margin: 0 auto;
+            left: 100%;
+            bottom: 400px;
+
+            transform: rotate(-150deg);
+        }
+
+        .eraser {
+            width: 5.2px;
+            height: 3px;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid brown;
+            position: absolute;
+            top: -22.5px;
+            left: 2.66666%;
+            transform: translateX(-50%);
+            transform: rotate(180deg);
+            z-index: 10;
+        }
+
+        .tip {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid #000;
+            position: absolute;
+            top: -31px;
+            right: 2px;
+            transform: translateX(-50%);
+            transform: rotate(180deg);
+            z-index: 2;
+        }
+
+    body {margin:0;box-sizing:border-box;overflow:auto}
+    .container {position:relative;box-sizing:border-box;margin:20px auto;height:auto;max-width:100%}
+    .pencil {position:absolute;left:-19%;bottom:36%;pointer-events:none}
+    .pencil:last-child {left:auto;right:-19%;transform:rotate(-205deg)}
+    .tip {right:2px}
+    .container h1 {margin-top:18px}
+    input[type=text],input[type=password] {width:100%;box-sizing:border-box;height:54px}
+    .btn {margin-top:20px}
+    .welcome-link {text-align:center}
+    label {display:block;margin:14px 0 6px;font:16px "Courier New",monospace}
+    #last {margin-bottom:0}
+    @media(max-width:720px){.pencil{display:none}body{padding:12px}.container{margin:auto}}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1><strong>Noted4Life</strong></h1>
+    <h2>Log in</h2>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+
+      <input id="user" type="text" name="username" autocomplete="username" aria-label="Email or username" placeholder="Email or username" maxlength="254" required value="{{ request.form.get('username', '') }}">
+
+      <input id="pass" type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="Password" maxlength="128" required>
+
+      <input class="btn" type="submit" value="Log in">
+    </form>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="welcome-link">
+      <p>Don't have an account? <a id="login" href="/sign_up">Sign up</a></p><a href="/">Back</a>
+    </div>
+    <div class="pencil">
+        <div class="eraser"></div>
+        <div class="tip"></div>
+    </div>
+
+    <div class="pencil">
+        <div class="eraser"></div>
+        <div class="tip"></div>
+    </div>
+  </div>
+
+</body>
+</html>

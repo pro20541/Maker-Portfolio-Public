@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notebook</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .notebook-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .notebook {
+            display: flex;
+            background-color: #fff;
+            border-radius: 5px;
+            border-bottom:none;
+
+            flex: 1;
+            overflow: hidden;
+        }
+        .page {
+            flex: 1;
+            padding: 20px;
+
+            border-style: groove;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 5px solid #ccc;
+            border-top: 5px solid #ccc;
+        }
+        .side {
+            padding: 20px;
+
+            width: 8%;
+            font-size: 56px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+
+        }
+
+        .inside {
+
+            border-style: ridge;
+            background-color:  #c4c4c4;
+            border-right: 5px solid #ccc;
+            border-left: 5px solid #ccc;
+            width: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+.page_num {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    width:100%;
+    border:5px solid #ccc;
+
+}
+
+.subject {
+    color: #333;
+    font-size: 40px;
+    padding-right:10%;
+    text-align: center;
+
+
+    border: none;
+    background-color: transparent;
+
+    font-family: Arial, sans-serif;
+
+    outline: none;
+    width:50%;
+
+}
+
+
+.date {
+
+
+
+
+
+
+    border: none;
+    background-color: transparent;
+
+    font-family: Arial, sans-serif;
+
+    outline: none;
+    width:14%;
+}
+
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+
+
+}
+
+.page-number,
+.date {
+
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.input-element {
+font-size: 30px;
+width: 60%;
+  margin: 0 10px;
+  padding: 5px;
+  border: none;
+  background-color: transparent;
+  outline: none;
+  text-align: center;
+}
+
+
+
+        .note {
+
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .timestamp {
+            color: #888;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .other-elements {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .element {
+            margin: 10px;
+        }
+
+        .page textarea {
+
+            width: 100%;
+            height: 100%;
+            border: none;
+
+            resize: none;
+            font-family: Arial, sans-serif;
+            font-size: 26px;
+            background-color: transparent;
+            padding: 10px;
+            box-sizing: border-box;
+            outline: none;
+            overflow: hidden;
+        }
+        #tester {
+        background-color:  #f44336;
+        height:5%;
+
+
+        }
+
+        a:link, a:visited {
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+a:hover, a:active {
+  background-color: red;
+}
+#space {
+height:1%;
+background-color: #fff;
+border-radius: 5px;
+       border-bottom:none;
+       border-top:none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+}
+#space2 {
+height:1%;
+background-color: #fff;
+border-radius: 5px;
+       border-bottom:none;
+       border-top:none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+}
+.centered-text {
+  line-height: 900%;
+}
+
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div id = "space2"></div>
+          <div class="notebook">
+
+            <div id = "left" class="side" style = "border-right: 5px solid #ccc;"><p class = "centered-text"><</p>
+
+
+
+
+            </div>
+            <div class="page">
+
+
+                                    <div class = "container">
+                <h1 id = "page" class = "page-number">Page 1</h1> <input id = "subject" type="text" class="input-element" placeholder=" type topic here"> <input id ="time" class="date" placeholder="mm/dd/yy">
+</div>
+
+
+
+                <textarea id = "note"></textarea>
+
+
+            </div>
+
+
+              <div class = "inside"></div>
+            <div class="page">
+                <div class = "container">
+                <h1 id = "page2" class = "page-number">Page 1</h1> <input id = "subject2" type="text" class="input-element" placeholder=" type topic here"> <input id = "time2"  class="date" placeholder="mm/dd/yy">
+</div>
+                <textarea id = "note2"></textarea>
+
+
+            </div>
+            <div id = "right" class = "side" style ="border-left: 5px solid #ccc;"><p class = "centered-text">></p></div>
+        </div>
+
+
+        <div id = "space"></div>
+    <div id = "tester"><a onclick = "get_all()" href="/table_of_contents">table of contents</a>   <a onclick = "get_all()" href="/main_page">home</a>   <a onclick = "get_all()" href="/logout">logout</a> </div>
+
+    </div>
+
+
+</body>
+
+<script>
+
+var inputElement = document.getElementById('page');
+
+
+    function handleValueChange() {
+    setTimeout(function() {
+
+    var inputElement = document.getElementById('page');
+    if (inputElement.value == "Page 1"){
+    window.location.href = "/table_of_contents";}
+
+
+                            }, 2000);
+
+
+    }
+
+
+    inputElement.addEventListener('input', handleValueChange);
+
+function tab_org() {
+var page = sessionStorage.getItem('page');
+if (page == null)  {
+window.location.href = "/";
+
+
+
+
+
+
+
+}
+
+
+
+
+}
+
+tab_org();
+
+
+window.addEventListener("focus", () => {
+access_session();
+
+});
+
+
+
+
+
+function access_session() {
+var page = sessionStorage.getItem('page');
+var current = localStorage.getItem('current');
+
+
+
+if (page !== current) {
+    localStorage.setItem('current', page);
+       var form = new FormData();
+
+      form.append('current_session', page);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/change_sessions', true);
+      xhr.send(form);
+
+
+
+}
+
+
+
+
+
+
+
+}
+
+
+
+function empty() {
+
+
+          timeP = document.getElementById('time2');
+          timeP.value = "";
+          subjectP =document.getElementById('subject2');
+          subjectP.value = "";
+          noteP =document.getElementById('note2');
+          noteP.value = "";
+
+
+
+          timeP = document.getElementById('time');
+          timeP.value = "";
+          subjectP =document.getElementById('subject');
+          subjectP.value = "";
+          noteP =document.getElementById('note');
+          noteP.value = "";
+
+
+
+
+
+}
+
+function timer(seconds) {
+var currentDate = new Date();
+var currentTimeInSeconds = Math.floor(currentDate.getTime() / 1000);
+
+while(1<=6)  {
+
+var currentDate = new Date();
+var currentTimeInSeconds2 = Math.floor(currentDate.getTime() / 1000);
+if ((currentTimeInSeconds2-currentTimeInSeconds)>seconds) {
+return;
+
+
+
+}
+
+
+}
+
+
+}
+
+function handle1() {
+
+var myElement = document.getElementById('left');
+
+
+
+myElement.removeEventListener('click', handle1);
+get_all();
+setTimeout(function() {
+empty();
+}, 100);
+setTimeout(function() {
+
+
+
+
+
+
+page_move("left");
+
+
+}, 500);
+
+
+
+b2();
+
+}
+
+
+
+
+function b2() {
+var myElement = document.getElementById('left');
+
+
+
+myElement.addEventListener('click', handle1);
+
+
+
+}
+
+b2();
+
+
+function handle2() {
+
+var myElement2 = document.getElementById('right');
+
+
+myElement2.removeEventListener('click', handle2);
+
+
+get_all();
+
+
+
+setTimeout(function() {
+empty();
+}, 100);
+
+
+setTimeout(function() {
+
+
+
+page_move("right");
+
+
+                            }, 200);
+
+b1();
+
+}
+
+
+
+function b1() {
+var myElement2 = document.getElementById('right');
+myElement2.addEventListener('click', handle2);
+
+}
+
+setTimeout(function() {
+
+
+
+b1();
+
+
+                            }, 2000);
+
+
+
+
+
+
+
+
+
+
+
+function page_move(direction) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+var form = new FormData();
+form.append('page',document.getElementById('page').innerHTML );
+  form.append('direction',direction );
+
+
+
+
+
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+            var content = response.updated_content;
+
+            if (content.slice(1,-1) == "TBC")  {
+
+            window.location.href = "/table_of_contents";
+            return;
+
+
+            }
+
+
+
+
+
+            var substring = "1213141516";
+            var mainString = content
+            var sentence = content;
+            if (mainString.indexOf(substring) !== -1) {
+                var sentence = mainString.slice(0, content.indexOf("1213141516"));
+                var second = mainString.slice(content.indexOf("1213141516")+10, );
+                 console.log("Second:", second);
+
+
+
+                        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            extractedPart = sentence.slice(startIndex, endIndex + 13);
+
+
+          }
+          page = sentence.slice(startIndex+7, endIndex);
+          sentence = sentence.replace(extractedPart, "");
+          if (page[page.length - 1] == "-")  {
+
+          timeP = document.getElementById('time2');
+          subjectP =document.getElementById('subject2');
+          noteP =document.getElementById('note2');
+          pageP =document.getElementById('page2');
+
+          pageO =document.getElementById('page');
+          pageO.innerHTML = Number(page.replace("-", ""))-1
+
+
+
+
+          }
+
+          else{
+          timeP = document.getElementById('time');
+          subjectP =document.getElementById('subject');
+          noteP =document.getElementById('note');
+          pageP =document.getElementById('page');
+          pageO =document.getElementById('page2');
+          pageO.innerHTML = Number(page)+1
+
+
+
+
+
+          }
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex1 = sentence.indexOf("Date:");
+          var endIndex1 = sentence.indexOf("Subject(s):");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+11);
+            date = sentence.slice(startIndex1+5, endIndex1);
+            if (date.replace(" ","") == ''){
+                date = date.replace(" ","");
+                 }
+
+            sentence = sentence.replace(date, "");
+          }
+
+
+            var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("Note:");
+          var extractedPart2 = "";
+
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+5);
+            subject = sentence.slice(startIndex1+11, endIndex1);
+            if (subject.replace(" ","") == ''){
+                subject = subject.replace(" ","");
+                 }
+
+            sentence = sentence.replace(subject, "");
+          }
+
+
+          var startIndex1 = sentence.indexOf("Note:");
+
+          var extractedPart2 = "";
+
+
+            extractedPart2 = sentence.slice(startIndex1, -1);
+            note = sentence.slice(startIndex1+5, );
+            if (note.replace(" ","") == ''){
+                note = note.replace(" ","");
+                 }
+
+
+
+
+
+            timeP.value = (date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          subjectP.value = (subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          noteP.value = (note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          pageP.innerHTML = page.replace("-", "");
+
+
+
+
+
+        if (mainString.indexOf(substring) !== -1) {
+                var sentence = second;
+
+                var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            extractedPart = sentence.slice(startIndex, endIndex + 13);
+
+
+          }
+          page = sentence.slice(startIndex+7, endIndex);
+          sentence = sentence.replace(extractedPart, "");
+          if (page[page.length - 1] == "-")  {
+
+          timeP = document.getElementById('time2');
+          subjectP =document.getElementById('subject2');
+          noteP =document.getElementById('note2');
+          pageP =document.getElementById('page2');
+
+          pageO =document.getElementById('page');
+          pageO.innerHTML = Number(page.replace("-", ""))-1
+
+
+
+
+          }
+          else{
+          timeP = document.getElementById('time');
+          subjectP =document.getElementById('subject');
+          noteP =document.getElementById('note');
+          pageP =document.getElementById('page');
+          pageO =document.getElementById('page2');
+          pageO.innerHTML = Number(page)+1
+
+
+
+
+
+          }
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex1 = sentence.indexOf("Date:");
+          var endIndex1 = sentence.indexOf("Subject(s):");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+11);
+            date = sentence.slice(startIndex1+5, endIndex1);
+            if (date.replace(" ","") == ''){
+                date = date.replace(" ","");
+                 }
+
+            sentence = sentence.replace(date, "");
+          }
+
+
+            var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("Note:");
+          var extractedPart2 = "";
+
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+5);
+            subject = sentence.slice(startIndex1+11, endIndex1);
+            if (subject.replace(" ","") == ''){
+                subject = subject.replace(" ","");
+                 }
+
+
+            sentence = sentence.replace(subject, "");
+          }
+
+
+          var startIndex1 = sentence.indexOf("Note:");
+
+          var extractedPart2 = "";
+
+
+            extractedPart2 = sentence.slice(startIndex1, -1);
+            note = sentence.slice(startIndex1+5, );
+            if (note.replace(" ","") == ''){
+                note = note.replace(" ","");
+                 }
+
+
+
+
+
+
+            timeP.value = (date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          subjectP.value = (subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          noteP.value = (note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          pageP.innerHTML = page.replace("-", "");
+
+
+
+
+
+            }
+          }
+        }
+      };
+      xhr.open('POST', '/change_page', true);
+      xhr.send(form);
+
+
+
+
+
+       }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function get_all() {
+
+
+    var form = new FormData();
+
+
+
+
+  form.append('page',document.getElementById('page').innerHTML );
+  form.append('date', document.getElementById('time').value);
+  form.append('content',document.getElementById('note').value );
+  form.append('topic',document.getElementById('subject').value );
+
+
+
+
+  form.append('page2', document.getElementById('page2').innerHTML);
+  form.append('date2',document.getElementById('time2').value );
+  form.append('content2',document.getElementById('note2').value );
+  form.append('topic2', document.getElementById('subject2').value );
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+            document.getElementById('content-placeholder2').innerHTML = response.updated_content;
+          }
+        }
+      };
+      xhr.open('POST', '/notebook', true);
+      xhr.send(form);
+
+
+}
+
+
+
+
+
+
+
+window.addEventListener('unload', function(event) {
+
+
+
+      get_all();
+      console.log('Tab is being closed!');
+      var location = document.getElementById('page');
+      sessionStorage.setItem('location', location.innerHTML);
+    });
+
+
+
+function checker() {
+  const inputFields = document.querySelectorAll('input, textarea');
+  var timeoutFlag = "ksjdflsdjfksd";
+
+  for (const input of inputFields) {
+    input.addEventListener('input', function() {
+        if (timeoutFlag !== "ksjdflsdjfksd"){
+        clearTimeout(timeoutFlag);}
+
+
+
+
+
+
+
+
+        timeoutFlag = setTimeout(get_all, 5000);
+
+
+
+    });
+  }
+}
+
+
+
+
+function stopTypingCheck() {
+
+  clearTimeout(timeoutFlag);
+}
+
+
+
+function reloader() {
+var page = sessionStorage.getItem('location');
+if (page == "Page 1") {
+window.location.href = "/table_of_contents";
+}
+
+if (page !== null){
+
+  var form = new FormData();
+
+      form.append('page_go2', page);
+ var xhr = new XMLHttpRequest();
+
+      xhr.open('POST', '/reload_notebook', true);
+      xhr.send(form);
+      sessionStorage.removeItem('location');
+
+
+
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+
+reloader();
+setTimeout(function() {
+
+
+starter();
+
+
+
+
+
+
+checker();
+}, 200);
+
+
+
+});
+
+
+
+
+
+function    starter() {
+
+      var form = new FormData();
+
+      form.append('placeholder_noreason', 'placeholder_noreason');
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+            var content = response.updated_content;
+            var substring = "1213141516";
+            var mainString = content
+            var sentence = content;
+            if (mainString.indexOf(substring) !== -1) {
+                var sentence = mainString.slice(0, content.indexOf("1213141516"));
+                var second = mainString.slice(content.indexOf("1213141516")+10, );
+
+
+
+                        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            extractedPart = sentence.slice(startIndex, endIndex + 13);
+
+
+          }
+          page = sentence.slice(startIndex+7, endIndex);
+          sentence = sentence.replace(extractedPart, "");
+          if (page[page.length - 1] == "-")  {
+
+          timeP = document.getElementById('time2');
+          subjectP =document.getElementById('subject2');
+          noteP =document.getElementById('note2');
+          pageP =document.getElementById('page2');
+
+          pageO =document.getElementById('page');
+          pageO.innerHTML = Number(page.replace("-", ""))-1
+
+
+
+
+          }
+          else{
+          timeP = document.getElementById('time');
+          subjectP =document.getElementById('subject');
+          noteP =document.getElementById('note');
+          pageP =document.getElementById('page');
+          pageO =document.getElementById('page2');
+          pageO.innerHTML = Number(page)+1
+
+
+
+
+
+          }
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex1 = sentence.indexOf("Date:");
+          var endIndex1 = sentence.indexOf("Subject(s):");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+11);
+            date = sentence.slice(startIndex1+5, endIndex1);
+            if (date.replace(" ","") == ''){
+                date = date.replace(" ","");
+                 }
+
+
+            sentence = sentence.replace(date, "");
+          }
+
+
+            var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("Note:");
+          var extractedPart2 = "";
+
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+5);
+            subject = sentence.slice(startIndex1+11, endIndex1);
+            if (subject.replace(" ","") == ''){
+                subject = subject.replace(" ","");
+                 }
+
+            sentence = sentence.replace(subject, "");
+          }
+
+
+          var startIndex1 = sentence.indexOf("Note:");
+
+          var extractedPart2 = "";
+
+
+            extractedPart2 = sentence.slice(startIndex1, -1);
+            note = sentence.slice(startIndex1+5, );
+            if (note.replace(" ","") == ''){
+                note = note.replace(" ","");
+                 }
+
+
+
+
+
+
+            timeP.value = (date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          subjectP.value = (subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          noteP.value = (note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          pageP.innerHTML = page.replace("-", "");
+
+
+
+
+        if (mainString.indexOf(substring) !== -1) {
+                var sentence = second;
+
+                var startIndex = sentence.indexOf("1243ID:");
+          var endIndex = sentence.indexOf(":ID3421");
+          var extractedPart = "";
+
+          if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            extractedPart = sentence.slice(startIndex, endIndex + 13);
+
+
+          }
+          page = sentence.slice(startIndex+7, endIndex);
+          sentence = sentence.replace(extractedPart, "");
+          if (page[page.length - 1] == "-")  {
+
+          timeP = document.getElementById('time2');
+          subjectP =document.getElementById('subject2');
+          noteP =document.getElementById('note2');
+          pageP =document.getElementById('page2');
+
+          pageO =document.getElementById('page');
+          pageO.innerHTML = Number(page.replace("-", ""))-1
+
+
+
+
+          }
+          else{
+          timeP = document.getElementById('time');
+          subjectP =document.getElementById('subject');
+          noteP =document.getElementById('note');
+          pageP =document.getElementById('page');
+          pageO =document.getElementById('page2');
+          pageO.innerHTML = Number(page)+1
+
+
+
+
+
+          }
+
+
+
+
+
+
+
+
+
+
+
+
+
+          var startIndex1 = sentence.indexOf("Date:");
+          var endIndex1 = sentence.indexOf("Subject(s):");
+          var extractedPart2 = "";
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+11);
+            date = sentence.slice(startIndex1+5, endIndex1);
+            if (date.replace(" ","") == ''){
+                date = date.replace(" ","");
+                 }
+
+            sentence = sentence.replace(date, "");
+          }
+
+
+            var startIndex1 = sentence.indexOf("Subject(s):");
+          var endIndex1 = sentence.indexOf("Note:");
+          var extractedPart2 = "";
+
+
+          if (startIndex1 !== -1 && endIndex1 !== -1 && endIndex1 > startIndex1) {
+            extractedPart2 = sentence.slice(startIndex1, endIndex1+5);
+            subject = sentence.slice(startIndex1+11, endIndex1);
+            if (subject.replace(" ","") == ''){
+                subject = subject.replace(" ","");
+                 }
+
+
+            sentence = sentence.replace(subject, "");
+          }
+
+
+          var startIndex1 = sentence.indexOf("Note:");
+
+          var extractedPart2 = "";
+
+
+            extractedPart2 = sentence.slice(startIndex1, -1);
+            note = sentence.slice(startIndex1+5, );
+            if (note.replace(" ","") == ''){
+                note = note.replace(" ","");
+                 }
+
+
+
+
+
+
+            timeP.value = (date.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          subjectP.value = (subject.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          noteP.value = (note.replace(/(?:\\[rn]|[\r\n])/g,"19345")).replaceAll("1934519345","\n");
+          pageP.innerHTML = page.replace("-", "");
+
+
+
+
+
+
+                        }
+
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/notebook', true);
+      xhr.send(form);
+
+
+
+
+
+
+}
+
+
+function edit_page() {
+
+
+
+
+}
+
+
+
+
+
+
+
+const textareas = document.querySelectorAll('.page textarea');
+
+
+textareas.forEach(textarea => {
+    textarea.addEventListener('input', () => {
+
+        if (textarea.scrollHeight > textarea.clientHeight) {
+
+            textarea.value = textarea._lastValue || '';
+        } else {
+
+            textarea._lastValue = textarea.value;
+        }
+    });
+});
+
+
+document.body.style.overflowY = 'hidden';
+
+
+
+
+</script>
+
+
+</html>

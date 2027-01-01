@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog</title>
+      <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+    <style>
+
+
+
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+                h1 {
+            text-align: center;
+            color: blue;
+            font-family: Georgia, serif;
+        }
+
+
+        .bo {
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 14.67%;
+            margin-right: 2%;
+            margin-bottom: 20px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            height:5vh;
+              float: left;
+               display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Open Sans', sans-serif;
+        }
+
+        .column img {
+            width: 100%;
+            height: auto;
+        }
+        #main_con {
+    margin-left: 8%;
+    width: 100vw;
+
+
+
+        }
+        .cool-input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    font-size: 20px;
+    color: #333;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.3s ease;
+    margin-bottom: 10px;
+    width:81%;
+    height:40px;
+
+  }
+
+
+
+  .cool-input:focus {
+    border-color: #007bff;
+  }
+.box-container{
+margin-top:2%;
+max-height: 70vh;
+
+  overflow-y: auto;
+}
+body{
+ overflow-x: hidden;
+}
+
+#tester {
+               z-index:10;
+        background-color:  #5875a7;
+        height:5%;
+        position: absolute;
+  bottom: 0;
+  left:0;
+
+  width:100%;
+  z-index:100;
+  justify-content: center;
+            align-items: center;
+
+
+
+
+
+        }
+        a:link, a:visited {
+        z-index:10;
+  background-color: transparent;
+  color: white;
+  padding-top: 5px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin-top:4px;
+
+}
+
+    </style>
+</head>
+<body>
+<div id="main_con">
+    <h1 style="margin-left:-16%;">Catalog</h1>
+<form>
+
+          <input  id="search" class="cool-input"  type="text" placeholder="search" name="search">
+
+
+      </form>
+
+
+<div class="box-container clearfix"></div>
+</div>
+<div id = "tester"><a style="  margin-left:85%;font-size:19px;" href="/main_page">Home</a>  <a style="  margin-left:2%;font-size:19px;" href="/logout">Logout</a> </div>
+
+<script>
+
+
+
+
+
+function addColumnsToList(list) {
+    const container = document.querySelector(".box-container");
+
+
+    container.innerHTML = "";
+
+
+    list.forEach((item) => {
+        var box_button = document.createElement("button");
+        var box = document.createElement("div");
+        box.className = "box";
+        box.textContent = item;
+        box_button.appendChild(box);
+        container.appendChild(box_button);
+    });
+}
+
+
+
+
+
+
+
+
+
+ get_data();
+
+function get_data(){
+  var form = new FormData();
+
+      form.append('place_holder_for_nothing', "place_holder_for_nothing");
+
+
+ var xhr = new XMLHttpRequest();
+
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+            var response12 = JSON.parse(xhr.responseText);
+            var response = response12.updated_content;
+
+
+
+
+
+
+
+
+             var elements = response.split('asdfgh');
+
+             var container = document.querySelector(".box-container");
+
+
+                container.innerHTML = "";
+
+
+
+
+
+
+
+
+
+            for (var i = 0; i < (elements.length ); i++) {
+                var element = (elements[i]);
+                if (element.trim() === "") {
+                break;
+                }
+                if ( i == elements.length-1){
+                var element = (element.slice(0,-1));
+
+
+                }
+                if (i == 0){
+                var element = (element.slice(1,element.length));
+                }
+
+
+                    var parts = element.split("qwertyu");
+
+
+                      var id = parts[0];
+                      var table = parts[1];
+
+
+                    var box = document.createElement("div");
+                    box.className = "box";
+                    box.textContent = table;
+
+                    const eventFunction =when_clicked(id+table);
+                    box.addEventListener("click", function() {
+                    eventFunction()
+
+
+
+                  });
+
+                    container.appendChild(box);
+
+
+
+
+
+
+
+          }
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/notebook_catalog', true);
+      xhr.send(form);
+      }
+
+
+
+function when_clicked(combo){
+return function() {
+
+
+
+
+
+
+
+
+
+
+
+
+    event.preventDefault();
+      var form = new FormData();
+
+      form.append('chosen_table', combo);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+
+
+
+
+
+
+
+
+      xhr.open('POST', '/notebook_catalog', true);
+      xhr.send(form);
+
+
+setTimeout(function() {
+                window.location.href = "/table_of_contents";
+                         }, 200);
+
+
+
+
+
+
+
+
+
+
+
+  } }
+
+
+
+
+
+
+
+
+
+function search_tool(response) {
+
+
+
+
+
+            var stuff =response;
+
+ var container = document.querySelector(".box-container");
+
+
+                container.innerHTML = "";
+
+
+                var elements = response.split('asdfgh');
+
+
+
+
+
+
+            for (var i = 0; i < (elements.length ); i++) {
+                var element = (elements[i]);
+                if (element.trim() === "") {
+                break;
+                }
+                if ( i == elements.length-1){
+                var element = (element.slice(0,-1));
+
+
+                }
+                if (i == 0){
+                var element = (element.slice(1,element.length));
+                }
+
+
+                    var parts = element.split("qwertyu");
+
+
+                      var id = parts[0];
+                      var table = parts[1];
+
+
+                    var box = document.createElement("div");
+                    box.className = "box";
+                    box.textContent = table;
+
+                    const eventFunction =when_clicked(id+table);
+                    box.addEventListener("click", function() {
+                    eventFunction()
+
+
+
+                  });
+
+                    container.appendChild(box);
+
+
+
+
+
+
+
+          }
+
+
+
+                    }
+
+
+
+
+
+
+
+
+
+
+
+var input = document.getElementById('search');
+
+
+  input.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+
+
+
+
+
+
+
+
+
+
+
+
+     event.preventDefault();
+var search = input;
+
+  var form = new FormData();
+form.append('search', search.value);
+var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+            var response = JSON.parse(xhr.responseText);
+
+
+
+
+
+
+
+
+
+
+
+
+                    setTimeout(function() {
+                    search_tool(response.updated_content);
+                             }, 10);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/notebook_catalog', true);
+      xhr.send(form);
+
+    }
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function tab_org() {
+var page = sessionStorage.getItem('page');
+if (page == null)  {
+window.location.href = "/";
+
+
+
+
+
+
+
+}
+
+
+
+
+}
+
+tab_org();
+
+
+window.addEventListener("focus", () => {
+access_session();
+
+});
+
+
+
+function access_session() {
+var page = sessionStorage.getItem('page');
+var current = localStorage.getItem('current');
+
+
+
+if (page !== current) {
+    localStorage.setItem('current', page);
+       var form = new FormData();
+
+      form.append('current_session', page);
+
+
+
+
+
+
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+          if (xhr.status === 200) {
+
+
+
+
+          }
+        }
+      };
+      xhr.open('POST', '/change_sessions', true);
+      xhr.send(form);
+
+
+
+}
+
+
+
+
+
+
+
+}
+
+
+</script>
+
+</body>
+</html>

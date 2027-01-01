@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico')}}">
+
+
+    <title>Noted4Life</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #1e1e24, #1d1d5e);
+            overflow: hidden;
+        }
+
+        .container {
+
+
+
+
+            width:100%;
+
+         height: 2%;
+
+            padding: 5px;
+
+        }
+
+        .content {
+            text-align: right;
+        }
+
+
+
+
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #260300;
+            color: #fff;
+            transition: background-color 0.3s;
+            width: 100%;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+
+        }
+        .bar {
+        color:white;
+
+         }
+
+        .pencil {
+        z-index:5;
+            width: 14px;
+            height: 200px;
+            background: linear-gradient(to bottom, #f4c542, #f4c542 95%, #f067d6 95%, #f067d6);
+            position: relative;
+
+            margin: 0 auto;
+            right: 30%;
+            top: 100px;
+
+            transform: rotate(-150deg);
+        }
+
+
+        .eraser {
+            width: 5.2px;
+            height: 3px;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid brown;
+            position: absolute;
+            top: -22.5px;
+            left: 2.66666%;
+            transform: translateX(-50%);
+            transform: rotate(180deg);
+            z-index: 10;
+        }
+
+
+        .tip {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid #000;
+            position: absolute;
+            top: -31px;
+            right: 2;
+            transform: translateX(-50%);
+            transform: rotate(180deg);
+            z-index: 2;
+        }
+        .paper {
+            width: 200px;
+            height: 240px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border:
+            padding: 20px;
+            text-align: center;
+            position:absolute;
+            right: 80%;
+            top: 33%;
+            z-index: 1;
+            border-radius: 6px;
+
+        }
+
+         h2 {
+         position: relative;
+         right:-35%;
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: white;
+
+
+        }
+        .para {
+                position: relative;
+
+                right:-35%;
+                word-wrap: break-word;
+
+        font-size: 20px;
+
+            color: white;
+
+            width: 60%;
+
+
+
+        }
+        .colored-word {
+        color:#30c4cf;
+
+        }
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+
+
+
+
+
+            <div class = "bar"> <strong style = "margin-right:70%; font-size: 20px;"> Noted4Life</strong>       <strong><a style = "margin-right:3%;" onclick = "redirectToLogin()" >Login</a> </strong> <strong><a style = "margin-right:2%;"   onclick = "redirectToSignup()">Create Account</a></strong>    </div>
+
+        </div>
+
+
+        <div class="pencil">
+        <div class="eraser"></div>
+        <div class="tip"></div>
+    </div>
+
+        <div class="paper"></div>
+        </div>
+        <h2>We Are <span class="colored-word">Noted4Life</span></h2>
+        <p class = "para">
+            Welcome to Noted4Life, your dedicated note-taking platform. Whether you prefer a digital <br>
+            notebook or a versatile notepad, we've got you covered. Create as many notebooks as you <br>
+            need – it's all about your convenience.<br><br>
+
+            What sets us apart is our commitment to making note-taking organized, user-friendly, and<br>
+            visually appealing. Plus, you can share your creations with the world. But that's not all – we're<br>
+            not just about notebooks.<br><br>
+
+            Explore the world of journaling and even writing your own books. Noted4Life is your canvas<br>
+            for imagination. Best of luck on your creative journey!
+
+
+        </p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+<script>
+ document.addEventListener("DOMContentLoaded", function() {
+
+
+         handleZoomChange();
+
+         });
+
+
+
+let currentDevicePixelRatio = window.devicePixelRatio;
+var control = 1.125
+
+        function handleZoomChange() {
+
+            var newer = (control - window.devicePixelRatio)*.2;
+            if (window.devicePixelRatio == 1.25) {
+            var newer=0;
+
+
+
+            }
+            if (window.devicePixelRatio == 1.125){
+            var newer = .1
+
+            }
+            if (window.devicePixelRatio == 1.875){
+            var newer = -1
+
+            }
+            if (window.devicePixelRatio == 1){
+            var newer = -.8
+
+            }
+            if (window.devicePixelRatio == 0.8333333730697632){
+            var newer = -.5
+
+            }
+            if (window.devicePixelRatio == 0.3125){
+            var newer = 2.5
+
+            }
+
+
+
+
+
+                let myElements = document.getElementsByClassName("tip");
+
+
+
+
+                 for (let i = 0; i < 1; i++) {
+  let myElement = myElements[i];
+
+
+
+  let numericWidth = 2;
+
+  let newWidth = (numericWidth + newer) + "px";
+
+
+  myElements[i].style.right = newWidth;
+
+
+
+
+
+
+
+
+                currentDevicePixelRatio = window.devicePixelRatio;
+            }
+        }
+
+        window.addEventListener('resize', handleZoomChange);
+
+
+
+    function redirectToLogin() {
+    window.location.href = "/login";
+    }
+
+    function redirectToSignup() {
+    window.location.href = "/sign_up";
+
+    }
+
+
+
+</script>
+</html>

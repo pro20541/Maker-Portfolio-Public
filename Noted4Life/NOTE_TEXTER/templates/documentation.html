@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phone Commands</title>
+      <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        code {
+            background-color: #f9f9f9;
+            padding: 2px 4px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Phone Commands</h1>
+
+        <h2>Searching for a Note</h2>
+        <p>First, you must put <code>-q</code> before anything else to let the system know you are searching for information.</p>
+        <p>You can search by ID, date, or subject.</p>
+        <p>For key, put the key of the note between <code>-dt</code> and <code>dt-</code>. For example: <code>-q -dt6/3/19dt-</code></p>
+        <p>For subject, put the subject of the note between <code>-ky</code> and <code>ky-</code>. For example: <code>-q -kyThe Poolky-</code></p>
+        <p>For ID, put the ID of the note after <code>-id</code>. For example: <code>-q -id674324</code></p>
+
+        <h2>Adding a Note</h2>
+        <p>Simply type your note and press send.</p>
+        <p>The ID of the note will be sent back to your phone.</p>
+
+        <h2>Deleting a Note</h2>
+        <p>First, put <code>-d</code>, and then the 6-digit ID of the note afterwards. No spaces are necessary.</p>
+        <p>For example: <code>-d674324</code></p>
+
+        <p><a href="/main_page">Home</a></p>
+    </div>
+</body>
+</html>

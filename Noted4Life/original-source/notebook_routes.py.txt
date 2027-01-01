@@ -1,0 +1,990 @@
+def add_note(message):
+    print("function", 4)
+    ID = ID_create(6)
+    user_ID=session['user_ID_']
+    note = message
+    subject = "none"
+    date = "none"
+    conn = omitted_database_connection()
+    cursor = conn.cursor()
+
+    sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`) VALUES(%s,%s,%s,%s,%s);"
+    print("messing up 108")
+    data = (ID, user_ID, note, subject, date)
+    cursor.execute(sqldata, data)
+    conn.commit()
+    conn.close()
+    cursor.close()
+    return ID
+
+
+def edit_note(note,subject,date,ID):
+    print("function", 6)
+    user_ID=session['user_ID_']
+
+    conn = omitted_database_connection()
+    cursor = conn.cursor()
+    try:
+        result = cursor.fetchall()
+    except:
+        pass
+
+    update_query = f"""
+    UPDATE user_additional_info
+    SET body_text = %s, subject_ = %s, date_= %s
+    WHERE user_id = '{user_ID}' and id='{ID}'
+    """
+
+    new_value1 = note
+    new_value2 = subject
+    new_value3= date
+
+    cursor.execute(update_query, (new_value1, new_value2, new_value3))
+
+    conn.commit()
+    conn.close()
+    cursor.close()
+
+
+@app.route('/notes', methods=['GET', 'POST'])
+@login_required
+def notes():
+    print("function", 9)
+
+    return render_template('home.html')
+
+
+@app.route('/get_info', methods=['GET', 'POST'])
+@login_required
+def get_info():
+    print("function 28")
+
+    print(session, "session stuff01111")
+    conn = omitted_database_connection()
+    cursor = conn.cursor()
+
+    query = f"SELECT  subject_, id FROM user_additional_info WHERE user_id = '{session['user_ID_']}' and note_book = '{session['table']}';"
+    print("SQL Query1:", query)
+    cursor.execute(query)
+
+    result = cursor.fetchall()
+
+    conn.close()
+
+    data = ""
+
+    division = "------------------------------------------------------------------------------------------------------------------------"
+    data += division
+    for subject, ID in result:
+        if (ID == "00000000") or (ID == "000000001"):
+            print("can't view ID type: table")
+            continue
+
+        data = data + f"Subject(s):{subject} "
+        data = data + f"1243ID:{ID}:ID3421"
+        data+=division
+
+    response = json.dumps(data, indent=10000)
+
+    print(response)
+
+    return jsonify(updated_content=response)
+
+
+@app.route('/table_of_contents', methods=['GET', 'POST'])
+@login_required
+def TOC():
+    print("function",1001 )
+    if request.method == 'POST':
+        try:
+            print("adding to section---subject")
+            subject = request.form['button_sub']
+            session['page'] = subject
+            session['page2'] = ";ldkjfasjd;lfjadsf"
+
+            print("adding to section---subject2")
+            print(session,"session stuff1")
+        except:
+            print("adding to section---subject4")
+            subject = request.form['page_go']
+            session['page2'] = str(subject) + "sit"
+            session['page'] = ";ldkjfasjd;lfjadsf"
+            print("adding to section---from SELECTION subject")
+
+    return render_template('TOC.html')
+
+
+@app.route('/reload_notebook', methods=['GET', 'POST'])
+@login_required
+def reload_notebook():
+    print("reloading 1")
+    subject = request.form['page_go2']
+    session['page2'] = str(subject) + "sit"
+    print("reloading 2")
+    return "placeholder"
+
+
+@app.route('/main_page', methods=['GET', 'POST'])
+@login_required
+def main_page():
+    print("function", 11)
+    if request.method == 'POST':
+
+        try:
+
+            ID = "00000000"
+
+            user_ID=session['user_ID_']
+            subject="0000000000000000000000000000000000000000"
+            date="table"
+            table_name = request.form['table_name']
+            table_name = repr(table_name)[1:-1]
+
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+
+            id_user = session['user_ID_']
+
+            table_id="0000000000000000000000000000000000000000"
+            cursor.execute(f"SELECT `note_book` FROM user_additional_info WHERE user_id = {id_user} and subject_ ={table_id};")
+            result = cursor.fetchall()
+
+            no_double=True
+            if table_name == "":
+                no_double = False
+            elif "(Catalog)" in table_name:
+                no_double = False
+            elif "'" in table_name:
+                no_double = False
+            elif '"' in table_name:
+                no_double = False
+            elif ',' in table_name:
+                no_double = False
+            elif 27 < len(table_name):
+                no_double = False
+            for thing in result:
+                for thinger in thing:
+                    if thinger ==table_name:
+                        no_double=False
+
+            conn.close()
+
+            if no_double == True:
+
+                note="table"
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+
+                sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+                print("messing up 15")
+                data = (ID, user_ID, note, subject, date,table_name)
+                cursor.execute(sqldata, data)
+                conn.commit()
+                conn.close()
+                cursor.close()
+                session['table'] = table_name
+                print(session['table'],"tableeeeee")
+                response = json.dumps("big_oll_placeholder", indent=10000)
+
+                return jsonify(updated_content=response)
+            else:
+                response = json.dumps("no_copy", indent=10000)
+
+                return jsonify(updated_content=response)
+
+        except:
+
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+
+            id_user=session['user_ID_']
+            plain_id = "0000000000000000000000000000000000000000"
+            cursor.execute(f"SELECT note_book,id from user_additional_info where subject_ = '{plain_id}' AND user_id = {id_user};")
+
+            results = cursor.fetchall()
+
+            conn.close()
+            data=""
+            for result in results:
+
+                data += ','
+                print("stuffffffffffff",result[1][-1])
+                if result[1][-1] == "1":
+                    data += result[0]+"1"
+                else:
+                    data+=result[0]+"0"
+
+            response = json.dumps(data, indent=10000)
+
+            print(response)
+            try:
+                table_name = request.form['chosen_table']
+                session['table'] = table_name
+                print(session['table'],"wokring")
+
+                print(session, "session stuff0")
+            except:
+                pass
+
+            return jsonify(updated_content=response)
+    print(session, "session stuff3")
+    return render_template('switcher.html')
+
+
+@app.route('/publicOrPrivate', methods=['GET', 'POST'])
+
+def publicOrPrivate():
+    print("function 123456")
+    if request.method == 'POST':
+
+        name_note_book= request.form['access']
+
+        conn = omitted_database_connection()
+        cursor = conn.cursor()
+
+        id_user = session['user_ID_']
+        cursor.execute("SELECT id FROM user_additional_info WHERE user_id = %s and note_book = %s;",
+                       (id_user, name_note_book))
+        results = cursor.fetchall()
+
+        saved = results[0][0][-1]
+
+        if saved == "1":
+            data = "00000000"
+        else:
+            data = "000000001"
+
+        print(data)
+        sqldata = """UPDATE user_additional_info SET  id=%s WHERE note_book = %s and user_id = %s and subject_= %s"""
+        data = (data,name_note_book,id_user,"0000000000000000000000000000000000000000")
+        cursor.execute(sqldata, data)
+
+        conn.commit()
+        conn.close()
+        cursor.close()
+    return "This is a publicOrPrivate route."
+
+
+@app.route('/notebook_catalog', methods=['GET', 'POST'])
+
+def notebook_catalog():
+    if request.method == 'POST':
+        try:
+
+            search= request.form['search']
+            scores=[]
+            print("search:",search)
+
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+            print("[INFO] view table 3")
+
+            cursor.execute(
+                f"SELECT note_book,id FROM user_additional_info WHERE id = '000000001';")
+            result = cursor.fetchall()
+
+            conn.close()
+            idents = []
+            names=[]
+            for note, ID in result:
+                names.append(note)
+                idents.append((ID+"qwertyu"+note+"asdfgh"))
+                scores.append(0)
+
+            words = search.split()
+            word_score = []
+            score = 1
+            words2=[]
+            for word in words:
+
+                print("______it-", word, "-it________")
+
+                score += .25 * len(word)
+                if word[0].isupper():
+                    score += 4
+
+                word_score.append(score)
+
+            for x in range(0, len(idents)):
+                for y in range(0, len(words)):
+                    word = words[y].upper()
+                    print(word, 'word')
+
+                    if word in names[x].upper():
+                        print("in notes")
+                        scores[x] += 1 * word_score[y]
+                    if names[x].upper() in word:
+                        print("in notes")
+                        scores[x] += 1 * word_score[y]
+
+            n = len(idents)
+            for i in range(n):
+                for j in range(0, n - i - 1):
+                    if scores[j] > scores[j + 1]:
+                        idents[j], idents[j + 1] = idents[j + 1], idents[j]
+                        scores[j], scores[j + 1] = scores[j + 1], scores[j]
+
+            position = ""
+
+            for x in idents[::-1]:
+                position+=x
+            print("idents:", idents)
+
+            print(position, "position")
+
+            data=position[:len(position)-6]
+
+            response = json.dumps(data, indent=10000)
+            return jsonify(updated_content=response)
+
+        except:
+            try:
+                combo = request.form['chosen_table']
+                guest_U = combo[:8]
+                name = combo[8:]
+
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+
+                user_ID = session['user_ID_']
+                cursor.execute(f"SELECT `id`,`body_text`,`subject_`,`date_` FROM user_additional_info WHERE user_id = '{guest_U}' and note_book = '{name}' ")
+                results1 = cursor.fetchall()
+                special = "(Catalog)"
+                counter = 0
+                while True:
+                    if counter == 0:
+                        counter+=1
+
+                        cursor.execute(
+                                f"SELECT `id` FROM user_additional_info WHERE user_id = '{user_ID}' and note_book = '{(name+special)}' ")
+                        results = cursor.fetchall()
+
+                        print(results, "resultsooo1")
+                        if results == []:
+                            counter = ""
+                            break
+
+                    else:
+
+                        cursor.execute(
+                                f"SELECT `id` FROM user_additional_info WHERE user_id = '{user_ID}' and note_book = '{(name + special+str(counter))}' ")
+                        results = cursor.fetchall()
+
+                        print(results, "resultsooo2")
+                        if results == []:
+
+                            break
+                        counter += 1
+
+                print("error zone")
+                session['table'] = name + "(Catalog)"
+                for id, body,subject,date in results1:
+                    if id == "000000001":
+
+                        id ="00000000"
+                        body = "1010101015"
+
+                    sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+
+                    data = (id, user_ID, body, subject, date, name+"(Catalog)"+str(counter))
+
+                    cursor.execute(sqldata, data)
+
+                conn.commit()
+                conn.close()
+                cursor.close()
+
+            except Exception  as e:
+                print(e,"ERROR")
+
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+
+                cursor.execute("SELECT user_id,note_book FROM user_additional_info WHERE id = '000000001' ")
+                results = cursor.fetchall()
+
+                print(results[0],"extremely messy")
+                data=""
+                for result in results:
+                    data+=result[0]+"qwertyu"+result[1]+"asdfgh"
+                data = data[:len(data)-6]
+                print(data)
+
+                conn.commit()
+                conn.close()
+                cursor.close()
+                response = json.dumps(data, indent=10000)
+                return jsonify(updated_content=response)
+    return render_template('catlog.html')
+
+
+@app.route('/change_page', methods=['GET', 'POST'])
+
+def change_page():
+    print("function", 12)
+    session.pop('page', None)
+    session.pop('page2', None)
+
+    print("changer 1  ")
+    page = "klas;flsd;fjdsf;ldsf"
+    id_user = session['user_ID_']
+    if request.method == 'POST':
+        print("changer 2  ")
+
+        if request.form['direction'] == "left":
+
+            if request.form['page']  == "1":
+                response = json.dumps(("TBC"), indent=10000)
+                print("[INFO] going to tbc")
+                print(response)
+
+                return jsonify(updated_content=response)
+            else:
+                page = int(request.form['page'])-2
+
+        else:
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+
+            id_user = session['user_ID_']
+            cursor.execute("SELECT id FROM user_additional_info WHERE user_id = %s and note_book = %s;",
+                           (id_user, session['table']))
+            results = cursor.fetchall()
+            cursor.close()
+            conn.close()
+            print("result212122121:", results)
+            pages = []
+            for result in results:
+
+                for thing in result:
+                    if thing == '00000000':
+                        continue
+                    thing = str(thing)
+                    thing = thing.replace("-", "")
+
+                    thing = int(thing)
+                    pages.append(thing)
+
+            page_number = int(max(pages))
+            the_page= page_number
+            if page_number %2 == 0:
+                the_page = page_number-1
+            else:
+                pass
+            testing = int(request.form['page'])
+            print(the_page,"page1",testing)
+            if the_page == testing:
+
+                page_number = page_number + 1
+
+                print(page_number, "the page nuker")
+
+                if page_number % 2 == 0:
+
+                    print(" big bugging")
+                    page_number_back = str(page_number)+ "-"
+
+                    note = ""
+                    subject = ""
+                    date = ""
+
+                    conn = omitted_database_connection()
+                    cursor = conn.cursor()
+
+                    sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+
+                    data = (page_number_back, id_user, note, subject, date, session['table'])
+                    print("messing up 3")
+                    print("this data:",data)
+                    cursor.execute(sqldata, data)
+                    conn.commit()
+                    conn.close()
+                    cursor.close()
+                    print("finishing3")
+
+                    page_number = str(int(page_number)+1)
+
+                ID = page_number
+
+                user_ID = id_user
+
+                note = ""
+                subject = ""
+                date = ""
+
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+
+                sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+                print("messing up 12")
+                data = (ID, user_ID, note, subject, date, session['table'])
+                cursor.execute(sqldata, data)
+                conn.commit()
+                print("finishing12")
+
+                query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{page_number}';"
+                print("SQL Query1:", query)
+                cursor.execute(query)
+
+                result = cursor.fetchall()
+
+                conn.close()
+
+                data = ""
+
+                for note, subject, date, ID in result:
+
+                    data = data + f"Date:{date} "
+
+                    data = data + f"Subject(s):{subject} "
+
+                    data = data + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+                response = json.dumps(data, indent=10000)
+
+                print(response)
+
+                session['page'] = "dsdgdzfgdzfgzfgsdfg"
+
+                return jsonify(updated_content=response)
+
+            else:
+                test2 = page_number + 1
+                if the_page == testing+2:
+                    if test2 % 2 == 0:
+                        print(" big bugging 2")
+                        page_number_back = str(test2) + "-"
+
+                        note = ""
+                        subject = ""
+                        date = ""
+
+                        conn = omitted_database_connection()
+                        cursor = conn.cursor()
+
+                        sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+                        print("messing up 11")
+                        data = (page_number_back, id_user, note, subject, date, session['table'])
+                        print("messing up 6")
+                        print("this data:", data)
+                        cursor.execute(sqldata, data)
+                        conn.commit()
+                        conn.close()
+                        cursor.close()
+
+                page = int(request.form['page']) + 2
+
+        print("changer 3  ")
+
+        page2 = str(page+1) +"-"
+        print(page2, "page2 now")
+
+        conn = omitted_database_connection()
+
+        cursor = conn.cursor()
+
+        query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{page2}';"
+        print("SQL Query2:", query)
+        cursor.execute(query)
+
+        result = cursor.fetchall()
+
+        conn.close()
+
+        data_case = ""
+        data_case += "1213141516"
+        print(result)
+
+        for note, subject, date, ID in result:
+
+            data_case = data_case + f"Date:{date} "
+
+            data_case = data_case + f"Subject(s):{subject} "
+
+            data_case = data_case + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+        conn = omitted_database_connection()
+
+        cursor = conn.cursor()
+
+        query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{str(page)}';"
+        print("SQL Query3:", query)
+        cursor.execute(query)
+
+        result = cursor.fetchall()
+
+        conn.close()
+
+        divcount = 1
+        data = ""
+        print(result)
+
+        for note, subject, date, ID in result:
+
+            data = data + f"Date:{date} "
+
+            data = data + f"Subject(s):{subject} "
+
+            data = data + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+        response = json.dumps((data + data_case), indent=10000)
+
+        print("response:",response)
+
+        return jsonify(updated_content=response)
+
+
+@app.route('/notebook', methods=['GET', 'POST'])
+@login_required
+def note_book():
+    print("function", 13)
+
+    if request.method == 'POST':
+        print(session, "session stuff5637")
+        print("is this registered")
+        try:
+
+            page = request.form['page']
+
+            content = request.form['content']
+            print(content, "mother truckersssssssss1")
+
+            date = request.form['date']
+            topic = request.form['topic']
+
+            print("first stage")
+            if content or date or topic:
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+                user_ID = session['user_ID_']
+
+                sqldata = """UPDATE user_additional_info SET  user_id=%s, body_text=%s, subject_=%s, date_=%s, note_book=%s WHERE note_book = %s and user_id = %s and id=%s"""
+                data = ( user_ID, content, topic, date, session['table'],session['table'], user_ID, page)
+                cursor.execute(sqldata, data)
+
+                conn.commit()
+                conn.close()
+                cursor.close()
+
+            page = request.form['page2']
+            page = int(page.replace("-", ""))
+
+            content = request.form['content2']
+            print(content, "mother truckersssssssss2222222")
+            date = request.form['date2']
+            topic = request.form['topic2']
+
+            if   content or date or topic:
+
+                conn = omitted_database_connection()
+                cursor = conn.cursor()
+
+                id_user = session['user_ID_']
+                cursor.execute("SELECT id FROM user_additional_info WHERE user_id = %s and note_book = %s;",
+                               (id_user, session['table']))
+                results = cursor.fetchall()
+                pages = []
+                for result in results:
+
+                    for thing in result:
+                        if thing == '00000000':
+                            continue
+                        thing = str(thing)
+                        thing = thing.replace("-", "")
+
+                        thing = int(thing)
+                        pages.append(thing)
+
+                page_number = int(max(pages))
+
+                print("page_number:", page_number,"space actual page:", page)
+                if int(page_number)  < page:
+
+                    page = str(page) + "-"
+
+                    conn = omitted_database_connection()
+                    cursor = conn.cursor()
+                    user_ID = session['user_ID_']
+
+                    sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+
+                    print("up 2")
+                    data = (page, user_ID, content, topic, date, session['table'])
+                    print("this data:",data)
+                    cursor.execute(sqldata, data)
+                    conn.commit()
+                    conn.close()
+                    cursor.close()
+                    print("finishing2")
+
+                else:
+                    conn = omitted_database_connection()
+                    cursor = conn.cursor()
+                    user_ID = session['user_ID_']
+
+                    page = str(page) + "-"
+
+                    sqldata = """UPDATE user_additional_info SET  user_id=%s, body_text=%s, subject_=%s, date_=%s, note_book=%s WHERE note_book = %s and user_id = %s and id=%s"""
+                    data = (user_ID, content, topic, date, session['table'], session['table'], user_ID, page)
+                    cursor.execute(sqldata, data)
+
+                    conn.commit()
+                    conn.close()
+                    cursor.close()
+
+        except Exception  as e:
+            print(e)
+
+        situation = session["page2"]
+        if "sit" in situation:
+            id_user = session['user_ID_']
+            situation=situation.replace("sit", "")
+            situation=situation.replace(" ", "")
+            print(situation,"situation")
+            page = int(situation)
+            if page%2== 0:
+                page2 = str(page-1)
+                page = str(page) + "-"
+
+            else:
+                page2 = str(page + 1) + "-"
+                page = str(page)
+            print(page2, "page2 now in changer 56673")
+
+            conn = omitted_database_connection()
+
+            cursor = conn.cursor()
+
+            query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{page2}';"
+            print("SQL Query2:", query)
+            cursor.execute(query)
+
+            result = cursor.fetchall()
+
+            data_case = ""
+
+            if result:
+                data_case += "1213141516"
+                print(result)
+
+                for note, subject, date, ID in result:
+
+                    data_case = data_case + f"Date:{date} "
+
+                    data_case = data_case + f"Subject(s):{subject} "
+
+                    data_case = data_case + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+            data = ""
+            try:
+                query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{str(page)}';"
+                print("SQL Query3:", query)
+                cursor.execute(query)
+
+                result = cursor.fetchall()
+
+                data = ""
+                print(result)
+
+                for note, subject, date, ID in result:
+
+                    data = data + f"Date:{date} "
+
+                    data = data + f"Subject(s):{subject} "
+
+                    data = data + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+            except:
+                pass
+            session['page2'] = "dsdgdzfgdzfgzfgsdfg"
+
+            conn.close()
+
+            response = json.dumps((data + data_case), indent=10000)
+
+            print("response:", response)
+
+            return jsonify(updated_content=response)
+
+        print(session['page'],"bugging")
+        if session['page'] == "12345678987654321":
+
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+
+            id_user=session['user_ID_']
+            print(session['table'])
+            cursor.execute("SELECT id FROM user_additional_info WHERE user_id = %s and note_book = %s;",(id_user, str(session['table']) ))
+            results = cursor.fetchall()
+            pages=[]
+            for result in results:
+
+                for thing in result:
+                    if thing == '00000000' or thing=='000000001':
+                        continue
+                    thing = str(thing)
+                    thing =thing.replace("-","")
+
+                    thing = int(thing)
+
+                    pages.append(thing)
+            page_number=1
+
+            if pages != []:
+                print(max(pages), "max number pages")
+                page_number=int(max(pages))+1
+
+            print(page_number,"the page nuker")
+
+            conn.close()
+
+            data_case = ""
+            data_case = ""
+            if page_number%2==0:
+                page_number_back = str(int(page_number)-1)
+
+                conn = omitted_database_connection()
+
+                cursor = conn.cursor()
+
+                query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{page_number_back}';"
+                print("SQL Query4:", query)
+                cursor.execute(query)
+
+                result = cursor.fetchall()
+
+                conn.close()
+
+                data_case +="1213141516"
+                print(result)
+
+                for note, subject, date, ID in result:
+
+                    data_case = data_case + f"Date:{date} "
+
+                    data_case = data_case + f"Subject(s):{subject} "
+
+                    data_case = data_case + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+                page_number = str(page_number) + "-"
+
+            ID = page_number
+            user_ID=session['user_ID_']
+
+            note = ""
+            subject = ""
+            date = ""
+
+            conn = omitted_database_connection()
+            cursor = conn.cursor()
+
+            sqldata = "INSERT INTO `note_texter`.`user_additional_info`(`id`,`user_id`,`body_text`,`subject_`,`date_`,`note_book`) VALUES(%s,%s,%s,%s,%s,%s);"
+            print("messing up 1")
+            data = (ID, user_ID, note, subject, date,session['table'])
+            cursor.execute(sqldata, data)
+            conn.commit()
+            conn.close()
+            cursor.close()
+
+            conn = omitted_database_connection()
+
+            cursor = conn.cursor()
+
+            query = f"SELECT body_text, subject_, date_, id FROM user_additional_info WHERE user_id = '{id_user}' and note_book = '{session['table']}' and id = '{page_number}';"
+            print("SQL Query5:", query)
+            cursor.execute(query)
+
+            result = cursor.fetchall()
+
+            conn.close()
+
+            divcount = 1
+            data = ""
+
+            for note, subject, date, ID in result:
+
+                data = data + f"Date:{date} "
+
+                data = data + f"Subject(s):{subject} "
+
+                data = data + f"Note:{note}" + f"1243ID:{ID}:ID3421"
+
+            response = json.dumps((data+data_case), indent=10000)
+
+            session['page'] = "dsdgdzfgdzfgzfgsdfg"
+
+            return jsonify(updated_content=response)
+
+    return render_template('note_books.html')
+
+
+@app.route('/search_table', methods=['GET', 'POST'])
+def search_table():
+    print("function", 14)
+    id_user=session['user_ID_']
+    id = ""
+    search = request.form['search']
+    print("_______________")
+    print(search)
+    print("_______________")
+    searcher = search_box.searcher(id_user,search)
+
+    response = json.dumps(searcher.search(), indent=10000)
+    print("[INFO] Search")
+    print(response)
+
+    return jsonify(updated_content=response)
+
+
+@app.route('/view_table', methods=['GET', 'POST'])
+def view_table():
+    print("function", 15)
+    if request.method == 'POST':
+
+        try:
+            delete = request.form['deletebutton']
+            print("deleting1", delete, "[INFO]")
+
+            delete_note("-d" + delete)
+            print("deleting2", delete, "[INFO]")
+        except:
+            note= request.form['note']
+            date = request.form['date']
+            subject = request.form['subject']
+            new_id=request.form['id']
+            edit_note(note,subject,date,new_id)
+
+    print("[INFO] view table 0")
+
+    conn = omitted_database_connection()
+    cursor = conn.cursor()
+    print("[INFO] view table 3")
+    id_user=session['user_ID_']
+    cursor.execute(f"SELECT body_text,subject_,date_,id FROM user_additional_info WHERE user_id = {id_user} and note_book IS NULL;")
+    result = cursor.fetchall()
+
+    conn.close()
+    print("[INFO] view table 4")
+    divcount=1
+    data = ""
+    y = "                                                                                                                                                                                                 "
+    y = "-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+    division = "------------------------------------------------------------------------------------------------------------------------"
+    data+=division
+    for note,subject,date,ID in result:
+
+        data= data+ f"Date: {date} "
+
+        data = data+ f"Subject(s): {subject} "
+
+        data = data+ f"Note: {note}"+f"1243ID:{ID}:ID3421"
+
+        data+=division
+        divcount+=1
+
+    response = json.dumps(data, indent=10000)
+    print("[INFO] view table 5")
+    print(response)
+    print("userid is", id_user)
+
+    return jsonify(updated_content=response)
