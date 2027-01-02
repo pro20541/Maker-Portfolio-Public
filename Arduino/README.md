@@ -14,6 +14,8 @@
 - **Cart drives:** Uno R4 WiFi, renesas_uno 1.5.1, MPU9250 0.4.8. Set Wi-Fi credentials locally for `EncoderDrive`. **`TimedDriveAndTurn` starts automatically.**
 - **LiDAR and logger:** ESP32 3.0.7, LDS 0.6.5, [shared headers](libraries/PortfolioSensors) (`--libraries Arduino/libraries` from the repo root). Heading and logger need MPU6050 1.4.4; logger also needs Adafruit MPU6050 2.2.9. Check sensor orientation and RX/TX pins 26/27. Serial: 115200 baud, `g` start, `s` stop.
 
-[Control tests](tests/controls.cpp) use simulated inputs.
+- **[Two-corner tracking](libraries/PortfolioSensors/CornerScan.h):** In `LidarDistanceStop`, place the box on the robot’s right with its long side parallel to travel. Send `b length width travel` in millimeters, followed by a newline. The robot tracks the midpoint of the long side and stops after the requested distance. `g` uses the separate forward-distance test.
+
+[Control tests](tests/controls.cpp) and [corner tests](tests/corners.cpp) use simulated inputs.
 
 Albert C. helped program Robot Tour. Mia H. and I built the crash cart.

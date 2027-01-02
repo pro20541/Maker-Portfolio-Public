@@ -6,6 +6,7 @@
 #include <cmath>
 #include <BridgeMotor.h>
 #include <ReferenceScan.h>
+#include <CornerScan.h>
 
 const uint8_t LDS_MOTOR_EN_PIN = 19;
 const uint8_t LDS_MOTOR_PWM_PIN = 33;
@@ -41,7 +42,7 @@ int ty2;
 
 double x_value[] = {0, 0};
 double y_value[] = {0, 500};
-int size = sizeof(x_value) / sizeof(x_value[0]);
+const int size = sizeof(x_value) / sizeof(x_value[0]);
 
 #define RES 8
 #define FREQ  500
@@ -58,6 +59,7 @@ int size = sizeof(x_value) / sizeof(x_value[0]);
 BridgeMotor motorA(PINA, PINB), motorB(PINC, PIND), motorC(PINE, PINF);
 ReferenceScan scan;
 const int TRAVEL_BEARING = 270;
+CornerScan* sideScan = nullptr;
 
 void setup() {
   Serial.begin(115200);
@@ -367,6 +369,7 @@ size_t lidar_serial_write_callback(const uint8_t* buffer, size_t length) {
 }
 float test;
 void lidar_scan_point_callback(float angle_deg, float distance_mm, float quality, bool scan_completed) {
+  if (sideScan) sideScan->point(angle_deg, quality > 0 ? distance_mm : 0, TRAVEL_BEARING, millis());
   scan.point(angle_deg, distance_mm, scan_completed, millis());
   if (distance_mm > 0) {
     distances[dataIndex] = distance_mm;
@@ -430,7 +433,56 @@ void lidarTask() {
 
 }
 
+void driveAlongBox(int length, int width, int travel) {
+  CornerScan corners(length, width);
+  CornerGuide guide(travel);
+  sideScan = &corners;
+  uint32_t start = millis(), last = 0;
+  BoxGuide::State state = BoxGuide::Learning;
+  while (millis() - start < 8000) {
+    if (Serial.available() && Serial.read() == 's') break;
+    uint32_t prior = corners.stamp;
+    lidar.loop();
+    if (state == BoxGuide::Drive && millis() - prior > 450) break;
+    if (last == corners.sequence || corners.sequence < 2) continue;
+    last = corners.sequence;
+    state = guide.update(corners);
+    if (state == BoxGuide::Learning) continue;
+    if (state != BoxGuide::Drive) break;
+    motorC.motorRev(150);
+    motorB.motorRev(150);
+  }
+  sideScan = nullptr;
+  motorA.motorStop();
+  motorB.motorStop();
+  motorC.motorStop();
+  Serial.println(state == BoxGuide::Arrived ? "Target reached" : "Run stopped");
+}
+
+void boxCommand(const char* args) {
+  int length, width, travel;
+  char extra;
+  if (sscanf(args, "%5d %5d %5d %c", &length, &width, &travel, &extra) == 3 &&
+      length <= 3000 && width >= 100 && length - width >= 80 &&
+      travel > 0 && travel <= length) {
+    driveAlongBox(length, width, travel);
+  } else Serial.println("b length_mm width_mm travel_mm");
+}
+
 void loop() {
+  static char args[32];
+  static int count = -1;
   lidar.loop();
-  if (Serial.available() && Serial.read() == 'g') move_forward(500);
+  if (!Serial.available()) return;
+  char command = Serial.read();
+  if (command == 's') count = -1;
+  else if (command == 'b') count = 0;
+  else if (count < 0) {
+    if (command == 'g') move_forward(500);
+  } else if (command == '\n' || command == '\r') {
+    args[count] = 0;
+    count = -1;
+    boxCommand(args);
+  } else if (count < 31) args[count++] = command;
+  else args[0] = '?';
 }
